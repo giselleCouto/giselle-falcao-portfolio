@@ -28,6 +28,7 @@ import GiselleHome from "./pages/giselle/GiselleHome";
 import GiselleIAEmpresas from "./pages/giselle/GiselleIAEmpresas";
 import GiselleProgramasExecutivos from "./pages/giselle/GiselleProgramasExecutivos";
 import GiselleFluente from "./pages/giselle/GiselleFluente";
+import GiselleAula from "./pages/giselle/GiselleAula";
 import GiselleFluenteCompleto from "./pages/giselle/GiselleFluenteCompleto";
 import GiselleMba from "./pages/giselle/GiselleMba";
 import GiselleDoDadoAoValor from "./pages/giselle/GiselleDoDadoAoValor";
@@ -1222,6 +1223,9 @@ function Router() {
         <Route path="/empresas" component={GiselleIAEmpresas} />
         <Route path="/giselle/ia-para-empresas" component={GiselleIAEmpresas} />
         <Route path="/giselle/programas-executivos" component={GiselleProgramasExecutivos} />
+        {/* Inscrição na aula ao vivo de 3/12; /aula/<canal>?c=<grupo> carimba a origem */}
+        <Route path="/aula">{() => <GiselleAula />}</Route>
+        <Route path="/aula/:canal">{(params) => <GiselleAula canal={params.canal} />}</Route>
         <Route path="/fluente">{() => <GiselleFluente />}</Route>
         <Route path="/kit-letramento">{() => <GiselleFluente />}</Route>
         <Route path="/fluente/:canal">{(params) => <GiselleFluente canal={params.canal} />}</Route>
