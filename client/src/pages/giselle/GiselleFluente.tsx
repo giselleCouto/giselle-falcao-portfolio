@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { CheckCircle2, Download, ExternalLink, FileText, Loader2, Share2, Youtube } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, FileText, Loader2, Play, Share2, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import GiselleLayout from "@/components/giselle/GiselleLayout";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trackEvent } from "@/lib/eventos";
 import { getAttribution } from "@/lib/tracking";
 import { trpc } from "@/lib/trpc";
@@ -291,6 +292,70 @@ function FormularioKit({ canal, onLiberado }: { canal?: FluenteCanal; onLiberado
   );
 }
 
+/** Vídeo vertical (9:16) que cabe na tela com o botão de fechar embaixo */
+function larguraDoVideo() {
+  if (typeof window === "undefined") return 360;
+  return Math.round(Math.min(((window.innerHeight - 90) * 9) / 16, window.innerWidth - 24, 420));
+}
+
+/** Cartão compacto no topo: abre o vídeo da Giselle numa janela, sem tirar o formulário do lugar */
+function VideoDoKit() {
+  const [aberto, setAberto] = useState(false);
+  const v = fluente.video;
+  return (
+    <>
+      <button
+        type="button"
+        data-cta="kit-video"
+        onClick={() => setAberto(true)}
+        className="mt-5 flex w-full max-w-md items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-2 pr-4 text-left transition hover:bg-white/[0.12]"
+      >
+        <span className="relative h-16 w-12 flex-none overflow-hidden rounded-xl bg-black">
+          <img src={v.poster} alt="" className="h-full w-full object-cover" loading="lazy" />
+          <span className="absolute inset-0 grid place-items-center bg-black/35">
+            <Play className="h-5 w-5 fill-white text-white" />
+          </span>
+        </span>
+        <span>
+          <span className="block text-sm font-bold text-white">{v.chamada}</span>
+          <span className="mt-0.5 block text-xs text-slate-300">{v.sub}</span>
+        </span>
+      </button>
+      <Dialog open={aberto} onOpenChange={setAberto}>
+        <DialogContent
+          showCloseButton={false}
+          style={{ width: larguraDoVideo() }}
+          className="max-w-none gap-3 border-0 bg-transparent p-0 shadow-none sm:max-w-none"
+        >
+          <DialogTitle className="sr-only">{v.titulo}</DialogTitle>
+          {aberto && (
+            <video
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              poster={v.poster}
+              onEnded={() => trackEvent("kit-video-fim")}
+              className="block aspect-[9/16] h-auto w-full rounded-2xl bg-black"
+            >
+              <source src={v.src} type="video/mp4" />
+            </video>
+          )}
+          <DialogClose asChild>
+            <button
+              type="button"
+              className="mx-auto rounded-full px-6 py-2.5 text-sm font-bold"
+              style={{ backgroundColor: MINT, color: INK }}
+            >
+              Fechar e pedir o kit
+            </button>
+          </DialogClose>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
 export default function GiselleFluente({ canal }: { canal?: string }) {
   const canalValido = FLUENTE_CANAIS.includes(canal as FluenteCanal) ? (canal as FluenteCanal) : undefined;
   const [liberado, setLiberado] = useState(() => jaBaixou());
@@ -311,6 +376,7 @@ export default function GiselleFluente({ canal }: { canal?: string }) {
               Use IA com <span style={{ color: MINT }}>critério</span>, não só com pressa.
             </h1>
             <p className="mt-3 max-w-xl text-base leading-7 text-slate-300 sm:mt-5 sm:text-lg sm:leading-8">{fluente.sub}</p>
+            {!liberado && <VideoDoKit />}
             {/* No celular a lista fica só em "Por dentro do kit", para o formulário subir */}
             <ol className="mt-7 hidden space-y-2.5 lg:block">
               {fluente.entregaveis.map((e) => (

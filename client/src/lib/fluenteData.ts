@@ -119,4 +119,14 @@ export const fluente = {
   },
 
   youtube: "https://www.youtube.com/@GiselleCFalcao",
+
+  // Vídeo da Giselle mostrando as páginas do kit (gravado em 28/11/2026). Abre numa
+  // janela por cima da página, para não empurrar o formulário para baixo.
+  video: {
+    src: "/videos/kit-fluente-o-que-vem.mp4",
+    poster: "/videos/kit-fluente-o-que-vem-poster.jpg",
+    chamada: "Veja em 1 minuto o que vem no kit",
+    sub: "As 5 páginas, antes de você deixar o e-mail",
+    titulo: "O que vem no Kit de Letramento em IA",
+  },
 };
