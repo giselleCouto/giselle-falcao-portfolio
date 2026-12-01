@@ -389,7 +389,7 @@ export async function getLeadDigest(hoursWindow: number) {
         .where(and(gte(pageVisits.createdAt, since), ehEvento()))
         .groupBy(pageVisits.path)
         .orderBy(desc(sql`count(*)`))
-        .limit(100),
+        .limit(500), // 100 cortava cliques raros de inscrição em janelas de 7 dias
     ]);
 
   return {

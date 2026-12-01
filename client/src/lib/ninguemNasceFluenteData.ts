@@ -184,9 +184,13 @@ export function whatsappUrl(id: NivelId): string | null {
 /**
  * Link de inscrição com o cupom (só enquanto vale a condição de primeira turma)
  * e a origem da visita: utm_source = canal da rota ou ?src=, utm_campaign =
- * ninguem-nasce-fluente. Null enquanto o curso não tem link.
+ * ninguem-nasce-fluente, utm_content = anúncio da chegada (NC1...), para a
+ * venda na Voomp dizer de qual anúncio veio. Null enquanto o curso não tem link.
  */
-export function inscricaoUrl(id: NivelId, opcoes: { agora?: number; origem?: string } = {}): string | null {
+export function inscricaoUrl(
+  id: NivelId,
+  opcoes: { agora?: number; origem?: string; anuncio?: string } = {},
+): string | null {
   const base = LINKS_INSCRICAO[id];
   if (!base) return null;
   try {
@@ -195,6 +199,7 @@ export function inscricaoUrl(id: NivelId, opcoes: { agora?: number; origem?: str
     if (cupom && condicaoPrimeiraTurmaAtiva(opcoes.agora ?? Date.now())) url.searchParams.set("cupom", cupom);
     if (opcoes.origem) url.searchParams.set("utm_source", opcoes.origem.slice(0, 120));
     url.searchParams.set("utm_campaign", NNF_CAMPANHA);
+    if (opcoes.anuncio) url.searchParams.set("utm_content", opcoes.anuncio.slice(0, 120));
     return url.toString();
   } catch {
     return base;

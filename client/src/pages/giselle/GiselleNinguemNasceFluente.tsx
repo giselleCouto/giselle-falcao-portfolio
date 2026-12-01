@@ -168,7 +168,7 @@ function Preco({ nivel, agora }: { nivel: Nivel; agora: number }) {
 
 function Botoes({ nivel, agora, canal }: { nivel: Nivel; agora: number; canal?: NnfCanal }) {
   const abertas = inscricoesAbertas(agora);
-  const inscricao = inscricaoUrl(nivel.id, { agora, origem: canal ?? getAttribution().source });
+  const inscricao = inscricaoUrl(nivel.id, { agora, origem: canal ?? getAttribution().source, anuncio: getAttribution().campaign });
   const whatsapp = whatsappUrl(nivel.id);
   const faltam = import.meta.env.DEV ? pendencias() : [];
 
@@ -405,7 +405,7 @@ function ContatoPorEmail({
  */
 function OfertaDireta({ nivel, agora, canal }: { nivel: Nivel; agora: number; canal?: NnfCanal }) {
   const inscricao = inscricoesAbertas(agora)
-    ? inscricaoUrl(nivel.id, { agora, origem: canal ?? getAttribution().source })
+    ? inscricaoUrl(nivel.id, { agora, origem: canal ?? getAttribution().source, anuncio: getAttribution().campaign })
     : null;
   if (!inscricao) return null;
   const preco = precoAtual(nivel, agora);

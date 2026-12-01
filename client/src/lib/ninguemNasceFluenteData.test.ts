@@ -72,6 +72,14 @@ describe("Ninguém nasce fluente: dados do lançamento", () => {
     expect(depois.searchParams.has("utm_source")).toBe(false);
   });
 
+  it("leva o anúncio da chegada (utm_content) ao checkout, para a venda dizer de onde veio", () => {
+    const com = new URL(inscricaoUrl(1, { origem: "instagram", anuncio: "NC1" })!);
+    expect(com.searchParams.get("utm_content")).toBe("NC1");
+    expect(com.searchParams.get("utm_campaign")).toBe("ninguem-nasce-fluente");
+    const sem = new URL(inscricaoUrl(1, { origem: "instagram" })!);
+    expect(sem.searchParams.has("utm_content")).toBe(false);
+  });
+
   it("usa os mesmos checkouts e cupons das páginas da extensão e do MBA", () => {
     const agora = brasilia("2026-11-20T12:00:00");
     const extensao = new URL(inscricaoUrl(2, { agora })!);

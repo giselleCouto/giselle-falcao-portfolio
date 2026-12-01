@@ -19,14 +19,19 @@ function sticky(key: string): string | undefined {
   }
 }
 
-/** Lê ?src=/?c= (ou utm_source/utm_campaign) da URL atual. */
+/**
+ * Lê ?src=/?c= (ou as UTMs) da URL atual. A "campanha" guardada é o que
+ * identifica o anúncio: ?c= > utm_content > utm_campaign. No Meta, utm_campaign
+ * vem com o número da campanha (igual para todos os anúncios dela) e o anúncio
+ * só aparece em utm_content (NC1, OFM...) — sem essa ordem, o anúncio se perde.
+ */
 export function readTrackingParams(): { srcParam?: string; cParam?: string } {
   if (typeof window === "undefined") return {};
   try {
     const params = new URLSearchParams(window.location.search);
     return {
       srcParam: clean(params.get("src")) ?? clean(params.get("utm_source")),
-      cParam: clean(params.get("c")) ?? clean(params.get("utm_campaign")),
+      cParam: clean(params.get("c")) ?? clean(params.get("utm_content")) ?? clean(params.get("utm_campaign")),
     };
   } catch {
     return {};
