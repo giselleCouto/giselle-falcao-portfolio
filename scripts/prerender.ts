@@ -38,6 +38,7 @@ import {
   schemaOferta,
   turma01,
 } from "../client/src/lib/turma01Data";
+import { artigos, dataBR } from "../client/src/lib/artigos";
 import { niveis as nnfNiveis, nnf, teste as nnfTeste, turma as nnfTurma } from "../client/src/lib/ninguemNasceFluenteData";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1003,6 +1004,55 @@ function buildHtml(shell: string, r: Route): string {
   }
   html = html.replace('<div id="root">', `<div id="root">${body}`);
   return html;
+}
+
+// ---- /artigos e /artigos/<slug> (conteúdo em lib/artigos.ts)
+routes.push({
+  path: "/artigos",
+  title: "Artigos | Giselle Falcão",
+  description: "Dados e IA no trabalho, sem hype e com fonte: artigos de Giselle Falcão.",
+  h1: "Artigos",
+  blocks: [{ links: artigos.map((a) => [a.titulo, `/artigos/${a.slug}`] as [string, string]) }],
+});
+for (const a of artigos) {
+  const url = `${ORIGIN}/artigos/${a.slug}`;
+  routes.push({
+    path: `/artigos/${a.slug}`,
+    title: `${a.titulo} | Giselle Falcão`,
+    description: a.resumo,
+    h1: a.titulo,
+    blocks: [
+      { p: `${a.resumo} Por Giselle Falcão, doutora pelo CEFET-MG. Publicado em ${dataBR(a.publicado)}.` },
+      ...a.blocos.map((b) => ("destaque" in b ? { p: b.destaque } : b)),
+      { h2: "Perguntas frequentes" },
+      { dl: a.faq.map((f) => [f.q, f.a] as [string, string]) },
+      { p: a.fecho.texto },
+      { links: a.fecho.links },
+      { h2: "Fontes" },
+      { links: a.fontes.map((f) => [f.nome, f.url] as [string, string]) },
+    ],
+    schema: [
+      PERSON,
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: a.titulo,
+        description: a.resumo,
+        inLanguage: "pt-BR",
+        datePublished: a.publicado,
+        dateModified: a.atualizado ?? a.publicado,
+        author: { "@id": `${ORIGIN}/giselle#person` },
+        publisher: { "@id": `${ORIGIN}/giselle#person` },
+        mainEntityOfPage: url,
+        image: `${ORIGIN}/brand/giselle-retrato.jpg`,
+        citation: a.fontes.map((f) => f.url),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  });
 }
 
 // -------------------------------------------------------------------- build
