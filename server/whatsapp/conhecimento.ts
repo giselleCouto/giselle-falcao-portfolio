@@ -29,7 +29,7 @@ export const UTM_AGENTE = { utm_source: "whatsapp", utm_campaign: "atendimento-w
 
 const NIVEL_DO_CURSO: Record<CursoId, NivelId> = { fluente: 1, extensao: 2, mba: 3 };
 const PAGINA: Record<CursoId, string> = {
-  fluente: "/nivel/whatsapp",
+  fluente: "/fluente-completo/whatsapp",
   extensao: "/do-dado-ao-valor/whatsapp",
   mba: "/mba/whatsapp",
 };

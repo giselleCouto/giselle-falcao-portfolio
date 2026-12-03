@@ -148,6 +148,8 @@ const PAGINAS_DO_SITE = [
   "/do-dado-ao-valor",
   "/do-dado-ao-valor/whatsapp",
   "/extensao",
+  "/fluente-completo",
+  "/fluente-completo/whatsapp",
   "/nivel",
   "/nivel/whatsapp",
   "/ninguem-nasce-fluente",
