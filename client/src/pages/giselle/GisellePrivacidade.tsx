@@ -8,7 +8,7 @@ import GiselleLayout from "@/components/giselle/GiselleLayout";
 // (lib/anuncios.ts). Mantenha esta página em sincronia com qualquer novo
 // formulário, tag ou coleta.
 
-const VIGENCIA = "10 de novembro de 2026";
+const VIGENCIA = "3 de dezembro de 2026";
 
 const secoes = [
   {
@@ -29,6 +29,7 @@ const secoes = [
       "Candidatura à mentoria: nome, e-mail, WhatsApp, LinkedIn (opcional) e as respostas do formulário de seleção;",
       "Diagnóstico de Maturidade em IA (empresas): nome, e-mail corporativo, empresa, cargo, porte e as respostas do questionário;",
       "Pedido de proposta de palestra/workshop: nome, e-mail, WhatsApp (opcional), empresa e o briefing informado;",
+      "Teste Além do Hype, quando você pede o relatório completo: nome e e-mail, com o perfil e a faixa do seu resultado;",
       "Formulários de contato: nome, e-mail e mensagem.",
     ],
   },
@@ -38,6 +39,14 @@ const secoes = [
       "Para saber quais páginas e canais de divulgação funcionam, registramos métricas anônimas de navegação: a página visitada, a origem do acesso (por exemplo, um QR code de palestra ou um link de rede social), o domínio do site de referência e a data. Para contar quantas pessoas diferentes visitaram o site no dia, o navegador gera um número aleatório que é trocado todos os dias; ele não identifica você e não permite acompanhar sua navegação de um dia para outro. Essas métricas não registram endereço IP, não usam cookies de publicidade e não criam perfil individual de visitante.",
       "Cookies de anúncios, só com a sua permissão: se você aceitar no aviso do site, carregamos o Pixel da Meta (Facebook e Instagram) e a Insight Tag do LinkedIn. Eles registram as páginas visitadas e ações como clicar em “Quero me inscrever” ou em falar pelo WhatsApp, para sabermos quais anúncios funcionam e para mostrar nossos anúncios a quem já conhece este site. A Meta e o LinkedIn podem associar essas informações à sua conta nessas plataformas e tratam os dados conforme as próprias políticas de privacidade, inclusive fora do Brasil. Se você não aceitar, essas ferramentas não são carregadas. Você pode mudar sua escolha a qualquer momento no fim desta página.",
       "O navegador pode guardar, apenas no seu aparelho, conveniências locais como progresso de curso e rascunhos de ferramentas interativas (localStorage/sessionStorage). Essas informações não identificam você e podem ser apagadas limpando os dados do navegador.",
+    ],
+  },
+  {
+    titulo: "3.1. Estudo Além do Hype (respostas anônimas)",
+    corpo: [
+      "O teste Além do Hype (coutofalcao.com/teste-ia) também alimenta uma pesquisa sobre como as pessoas lidam com a IA. A participação é uma escolha feita antes de começar, só para maiores de 18 anos, e o teste funciona do mesmo jeito para quem não participa.",
+      "De quem participa, guardamos: a opção tocada em cada questão e o tempo de resposta, o palpite inicial, o tipo de aparelho (celular ou computador), o canal de origem, o dia (sem a hora) e, se a pessoa preencher, faixa etária, escolaridade, frequência de uso de IA, área de atuação e estado.",
+      "Esse registro não tem nome, e-mail, telefone, endereço de IP nem identificador do navegador, e não fica ligado ao pedido do relatório completo. Por ser anônimo, não é possível localizar, corrigir ou apagar uma participação individual depois do envio. Os resultados são divulgados apenas em conjunto.",
     ],
   },
   {

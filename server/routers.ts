@@ -7,6 +7,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { notifyOwner } from "./_core/notification";
 import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { estudoIaInputSchema, exportarEstudo, registrarRespostaEstudo } from "./estudoIa";
 import {
   createAiMaturity,
   createCourseInterest,
@@ -761,6 +762,21 @@ export const appRouter = router({
     }),
     maturidades: adminProcedure.query(async () => {
       return listAiMaturity();
+    }),
+  }),
+  // Estudo "Além do Hype": respostas anônimas do teste /alem-do-hype (só de
+  // quem escolheu participar) e exportação para a análise, com a chave do painel.
+  estudoIa: router({
+    registrar: publicProcedure.input(estudoIaInputSchema).mutation(async ({ input }) => {
+      return registrarRespostaEstudo(input);
+    }),
+    exportar: publicProcedure.input(z.object({ token: z.string().min(1) })).query(async ({ input }) => {
+      guardaDeToken(input.token);
+      const dados = await exportarEstudo();
+      if (!dados) {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+      }
+      return dados;
     }),
   }),
   course: router({

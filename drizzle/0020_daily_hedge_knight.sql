@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `estudo_ia_respostas` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`sid` varchar(36) NOT NULL,
+	`versao` varchar(24) NOT NULL,
+	`dia` varchar(10) NOT NULL,
+	`dispositivo` varchar(16),
+	`origem` varchar(64),
+	`repetida` boolean NOT NULL DEFAULT false,
+	`previsao` int,
+	`papel` varchar(24),
+	`faixaEtaria` varchar(16),
+	`escolaridade` varchar(32),
+	`usoIa` varchar(32),
+	`area` varchar(32),
+	`uf` varchar(2),
+	`duracaoMs` int,
+	`respostas` text NOT NULL,
+	CONSTRAINT `estudo_ia_respostas_id` PRIMARY KEY(`id`),
+	CONSTRAINT `estudo_ia_respostas_sid_unique` UNIQUE(`sid`),
+	KEY `estudo_ia_respostas_dia_idx` (`dia`)
+);

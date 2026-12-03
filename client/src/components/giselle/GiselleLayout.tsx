@@ -3,18 +3,20 @@ import { Link, useLocation } from "wouter";
 import { Calendar, Menu, X } from "lucide-react";
 import { contact } from "@/lib/portfolioData";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: { href: string; label: string; novo?: boolean }[] = [
   { href: "/giselle", label: "Início" },
   { href: "/giselle/palestras", label: "Palestras" },
   { href: "/giselle/cursos", label: "Cursos" },
   { href: "/giselle/mentoria", label: "Mentoria" },
   { href: "/giselle/servicos", label: "Serviços" },
+  { href: "/teste-ia", label: "Teste de IA", novo: true },
   { href: "/giselle/sobre", label: "Sobre" },
   { href: "/giselle/contato", label: "Contato" },
 ];
 
 function isActive(location: string, href: string) {
   if (href === "/giselle") return location === "/giselle";
+  if (href === "/teste-ia") return location.startsWith("/teste-ia") || location.startsWith("/alem-do-hype");
   return location.startsWith(href);
 }
 
@@ -40,13 +42,14 @@ export default function GiselleLayout({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition xl:px-4 ${
                   isActive(location, item.href)
                     ? "bg-violet-100 text-[#6b21a8]"
                     : "text-slate-600 hover:bg-slate-100 hover:text-[#1a1333]"
                 }`}
               >
                 {item.label}
+                {item.novo ? <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[#078aa7] align-middle" aria-hidden="true" /> : null}
               </Link>
             ))}
           </nav>
@@ -56,7 +59,7 @@ export default function GiselleLayout({ children }: { children: ReactNode }) {
               href={contact.calendar}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-[#1a1333] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6b21a8] sm:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-[#1a1333] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6b21a8] sm:inline-flex"
             >
               <Calendar className="size-4" />
               Agendar conversa
@@ -87,6 +90,7 @@ export default function GiselleLayout({ children }: { children: ReactNode }) {
                 }`}
               >
                 {item.label}
+                {item.novo ? <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[#078aa7] align-middle" aria-hidden="true" /> : null}
               </Link>
             ))}
             <a

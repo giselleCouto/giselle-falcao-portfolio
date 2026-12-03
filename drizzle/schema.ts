@@ -515,3 +515,40 @@ export const whatsappAjustes = mysqlTable("whatsapp_ajustes", {
   valor: varchar("valor", { length: 255 }),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
+
+/**
+ * Estudo "Além do Hype": respostas anônimas do teste /alem-do-hype, só de quem
+ * escolheu participar. Sem nome, e-mail, telefone, IP ou navegador; `sid` é um
+ * código sorteado a cada tentativa (não liga a tentativa ao lead nem a outra
+ * visita) e serve para não gravar duas vezes a mesma prova. Guarda só o dia,
+ * sem hora, para a linha não casar com o horário de um lead. `respostas` é o
+ * JSON com item, resposta (0–3 ou alternativa), tempo e ordem.
+ */
+export const estudoIaRespostas = mysqlTable(
+  "estudo_ia_respostas",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    sid: varchar("sid", { length: 36 }).notNull(),
+    versao: varchar("versao", { length: 24 }).notNull(),
+    dia: varchar("dia", { length: 10 }).notNull(),
+    dispositivo: varchar("dispositivo", { length: 16 }),
+    origem: varchar("origem", { length: 64 }),
+    repetida: boolean("repetida").default(false).notNull(),
+    previsao: int("previsao"),
+    papel: varchar("papel", { length: 24 }),
+    faixaEtaria: varchar("faixaEtaria", { length: 16 }),
+    escolaridade: varchar("escolaridade", { length: 32 }),
+    usoIa: varchar("usoIa", { length: 32 }),
+    area: varchar("area", { length: 32 }),
+    uf: varchar("uf", { length: 2 }),
+    duracaoMs: int("duracaoMs"),
+    respostas: text("respostas").notNull(),
+  },
+  (table) => ({
+    sidUnique: uniqueIndex("estudo_ia_respostas_sid_unique").on(table.sid),
+    diaIdx: index("estudo_ia_respostas_dia_idx").on(table.dia),
+  }),
+);
+
+export type EstudoIaResposta = typeof estudoIaRespostas.$inferSelect;
+export type InsertEstudoIaResposta = typeof estudoIaRespostas.$inferInsert;

@@ -141,6 +141,13 @@
       "when": 1795484220306,
       "tag": "0019_large_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "5",
+      "when": 1796270557060,
+      "tag": "0020_daily_hedge_knight",
+      "breakpoints": true
     }
   ]
 }

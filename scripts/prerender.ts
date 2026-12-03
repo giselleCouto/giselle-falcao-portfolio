@@ -40,6 +40,8 @@ import {
 } from "../client/src/lib/turma01Data";
 import { artigos, dataBR } from "../client/src/lib/artigos";
 import { niveis as nnfNiveis, nnf, teste as nnfTeste, turma as nnfTurma } from "../client/src/lib/ninguemNasceFluenteData";
+import { BLOCOS as AH_BLOCOS, DIMENSOES as AH_DIMENSOES, ah, estudo as ahEstudo } from "../client/src/lib/alemDoHypeData";
+import { ORDEM_BLOCOS as AH_ORDEM_BLOCOS } from "../shared/alemDoHype";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -842,6 +844,35 @@ routes.push({
       precos: fc.precos,
       faq: fc.faq,
     }),
+  ],
+});
+
+// ---- /alem-do-hype (teste "Além do Hype": isca + estudo; /teste-ia é a rota curta)
+routes.push({
+  path: "/alem-do-hype",
+  aliases: [
+    "/teste-ia",
+    "/teste-ia/youtube",
+    "/teste-ia/instagram",
+    "/teste-ia/linkedin",
+    "/teste-ia/tiktok",
+    "/teste-ia/whatsapp",
+    "/teste-ia/palestra",
+    "/teste-ia/amigos",
+  ],
+  title: "Além do Hype: o seu radar está pronto para um mundo com IA? | Teste gratuito · Giselle Falcão",
+  description:
+    "Teste gratuito de 4 minutos: fotos, textos e respostas de IA para você julgar. Descubra o seu Radar de IA em quatro dimensões e o próximo passo que combina com você.",
+  h1: ah.titulo,
+  blocks: [
+    { p: ah.subtitulo },
+    { h2: "As cinco rodadas" },
+    { ul: AH_ORDEM_BLOCOS.map((b) => `${AH_BLOCOS[b].titulo} ${AH_BLOCOS[b].instrucao}`) },
+    { h2: "O que o Radar de IA mostra" },
+    { ul: Object.values(AH_DIMENSOES).map((d) => `${d.rotulo}: ${d.oQueMede}`) },
+    { h2: ahEstudo.titulo },
+    { p: ahEstudo.texto },
+    { p: ah.autora },
   ],
 });
 

@@ -34,6 +34,8 @@ import GiselleFluenteCompleto from "./pages/giselle/GiselleFluenteCompleto";
 import GiselleMba from "./pages/giselle/GiselleMba";
 import GiselleDoDadoAoValor from "./pages/giselle/GiselleDoDadoAoValor";
 import GiselleNinguemNasceFluente from "./pages/giselle/GiselleNinguemNasceFluente";
+import GiselleAlemDoHype from "./pages/giselle/GiselleAlemDoHype";
+import GiselleEstudoIA from "./pages/giselle/GiselleEstudoIA";
 import GiselleObrigado from "./pages/giselle/GiselleObrigado";
 import GiselleServicos from "./pages/giselle/GiselleServicos";
 import GiselleSobre from "./pages/giselle/GiselleSobre";
@@ -178,6 +180,17 @@ const CANONICAL_ALIASES: Record<string, string> = {
   "/nivel/linkedin": "/ninguem-nasce-fluente",
   "/nivel/tiktok": "/ninguem-nasce-fluente",
   "/nivel/whatsapp": "/ninguem-nasce-fluente",
+  // Teste "Além do Hype": /teste-ia é a rota curta
+  "/alem-do-hype/": "/alem-do-hype",
+  "/teste-ia": "/alem-do-hype",
+  "/teste-ia/": "/alem-do-hype",
+  "/teste-ia/youtube": "/alem-do-hype",
+  "/teste-ia/instagram": "/alem-do-hype",
+  "/teste-ia/linkedin": "/alem-do-hype",
+  "/teste-ia/tiktok": "/alem-do-hype",
+  "/teste-ia/whatsapp": "/alem-do-hype",
+  "/teste-ia/palestra": "/alem-do-hype",
+  "/teste-ia/amigos": "/alem-do-hype",
   "/giselle/trilhas/arquiteto-dados-ia": "/giselle/trilha",
 };
 
@@ -224,6 +237,14 @@ const ROUTE_CHANNELS: Record<string, string> = {
   "/nivel/linkedin": "linkedin",
   "/nivel/tiktok": "tiktok",
   "/nivel/whatsapp": "whatsapp",
+  // Teste "Além do Hype": uma rota curta por canal (amigos = link de quem compartilhou o resultado)
+  "/teste-ia/youtube": "youtube",
+  "/teste-ia/instagram": "instagram",
+  "/teste-ia/linkedin": "linkedin",
+  "/teste-ia/tiktok": "tiktok",
+  "/teste-ia/whatsapp": "whatsapp",
+  "/teste-ia/palestra": "palestra",
+  "/teste-ia/amigos": "amigos",
 };
 
 function trackVisit(path: string) {
@@ -458,6 +479,17 @@ function RouteSeo() {
         "Fluência em IA tem três níveis: usar, decidir e liderar. Escolha a frase que parece com você ou faça o teste de 5 perguntas e veja por qual curso começar. Turma 01 começa em 25/01/2027.";
       keywords =
         "Ninguém nasce fluente, fluência em IA, curso de IA, letramento em IA, Do Dado ao Valor, MBA em estratégia de IA, NOKAHI EDU, Giselle Falcão";
+    } else if (
+      location === "/alem-do-hype" ||
+      location.startsWith("/alem-do-hype/") ||
+      location === "/teste-ia" ||
+      location.startsWith("/teste-ia/")
+    ) {
+      title = "Além do Hype: o seu radar está pronto para um mundo com IA? | Teste gratuito · Giselle Falcão";
+      description =
+        "Teste gratuito de 4 minutos: fotos, textos e respostas de IA para você julgar. Descubra o seu Radar de IA em quatro dimensões (reconhecer, entender, conferir e usar) e o próximo passo que combina com você.";
+      keywords =
+        "teste de IA, foto ou IA, texto de IA ou de pessoa, letramento em IA, pensamento crítico, Além do Hype, Giselle Falcão";
     } else if (location === "/mba" || location.startsWith("/mba/")) {
       // Páginas de vendas da Turma 01 (NOKAHI EDU) — MBA Executivo
       title = "MBA Executivo em Estratégia de IA e Transformação Empresarial | NOKAHI EDU · Giselle Falcão";
@@ -1170,6 +1202,7 @@ function Router() {
         <Route path="/painel/estudantes" component={GiselleEstudantes} />
         <Route path="/giselle/painel/estudantes" component={GiselleEstudantes} />
         <Route path="/painel/whatsapp" component={GiselleWhatsapp} />
+        <Route path="/painel/estudo-ia" component={GiselleEstudoIA} />
         <Route path="/giselle/painel/whatsapp" component={GiselleWhatsapp} />
         <Route path="/painel/alunos" component={GiselleEstudantes} />
         <Route path="/giselle/painel/alunos" component={GiselleEstudantes} />
@@ -1246,6 +1279,10 @@ function Router() {
         <Route path="/ninguem-nasce-fluente">{() => <GiselleNinguemNasceFluente />}</Route>
         <Route path="/nivel">{() => <GiselleNinguemNasceFluente />}</Route>
         <Route path="/nivel/:canal">{(params) => <GiselleNinguemNasceFluente canal={params.canal} />}</Route>
+        {/* Teste "Além do Hype" (isca + estudo); /teste-ia/<canal> carimba a origem */}
+        <Route path="/alem-do-hype">{() => <GiselleAlemDoHype />}</Route>
+        <Route path="/teste-ia">{() => <GiselleAlemDoHype />}</Route>
+        <Route path="/teste-ia/:canal">{(params) => <GiselleAlemDoHype canal={params.canal} />}</Route>
         {/* Pós-compra da Voomp (Turma 01): upsell do Fluente e páginas de obrigado, fora do índice */}
         <Route path="/obrigado/fluente/confirmado">{() => <GiselleObrigado pagina="fluente-confirmado" />}</Route>
         <Route path="/obrigado/fluente">{() => <GiselleObrigado pagina="fluente" />}</Route>
