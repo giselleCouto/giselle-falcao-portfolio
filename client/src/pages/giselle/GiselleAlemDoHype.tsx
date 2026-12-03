@@ -819,7 +819,7 @@ export default function GiselleAlemDoHype({ canal }: { canal?: string }) {
 
                   {/* Amostra animada: três cartas do teste */}
                   <div className="mt-7 flex items-end justify-center gap-3 sm:gap-4" aria-hidden="true">
-                    {["/teste-ia/f6.jpg", "/teste-ia/f2.jpg", "/teste-ia/f7.jpg"].map((src, i) => (
+                    {["/alem-do-hype-img/f6.jpg", "/alem-do-hype-img/f2.jpg", "/alem-do-hype-img/f7.jpg"].map((src, i) => (
                       <motion.div
                         key={src}
                         className="relative w-[30%] max-w-[9.5rem] overflow-hidden rounded-2xl shadow-2xl ring-2 ring-white/20"

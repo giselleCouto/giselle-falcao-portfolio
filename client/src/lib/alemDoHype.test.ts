@@ -51,7 +51,9 @@ describe("Além do Hype: banco de itens", () => {
   it("nome do arquivo e descrição da imagem não entregam a resposta, e o arquivo existe", () => {
     for (const item of ITENS) {
       if (item.bloco !== "imagem") continue;
-      expect(item.arquivo).toMatch(/^\/teste-ia\/f\d\.jpg$/);
+      // A pasta das imagens não pode ter o nome de uma rota do teste: em
+      // produção o servidor redirecionaria /teste-ia para a pasta /teste-ia/.
+      expect(item.arquivo).toMatch(/^\/alem-do-hype-img\/f\d\.jpg$/);
       expect(item.alt.toLowerCase()).not.toMatch(/\bia\b|gerad|foto|real|artificial/);
       expect(existsSync(path.resolve(import.meta.dirname, "../../public", "." + item.arquivo))).toBe(true);
     }

@@ -11,7 +11,7 @@ vai gravada em cada resposta do estudo.
 ## Imagens
 
 Todas têm 800 × 800 px, JPEG com qualidade 82, sem dados EXIF. Ficam em
-`client/public/teste-ia/`. O tratamento foi o mesmo para as oito (corte quadrado
+`client/public/alem-do-hype-img/`. O tratamento foi o mesmo para as oito (corte quadrado
 e redução), para que o tamanho e a compressão não entreguem a resposta.
 
 ### Fotos de câmera (4)
