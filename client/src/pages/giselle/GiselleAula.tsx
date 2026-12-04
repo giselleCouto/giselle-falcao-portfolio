@@ -19,14 +19,14 @@ const MINT = "#61e8bf";
 export const AULA_0312 = {
   titulo: "IA no trabalho: 3 perguntas antes de mandar adiante",
   quando: "Quinta, 3 de dezembro, às 20h (Brasília)",
-  youtube: "https://www.youtube.com/watch?v=ibr3z1-M7cA",
+  youtube: "https://www.youtube.com/watch?v=RzwZgjXOnpA",
   agenda:
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" +
     encodeURIComponent("Aula ao vivo: IA no trabalho, 3 perguntas antes de mandar adiante") +
     "&dates=20261203T230000Z/20261204T000000Z" +
     "&details=" +
-    encodeURIComponent("Ao vivo no YouTube: https://www.youtube.com/watch?v=ibr3z1-M7cA"),
+    encodeURIComponent("Ao vivo no YouTube: https://www.youtube.com/watch?v=RzwZgjXOnpA"),
 };
 
 const CANAIS = ["whatsapp", "instagram", "youtube", "linkedin", "facebook", "email"] as const;
