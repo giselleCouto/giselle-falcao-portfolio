@@ -8,30 +8,31 @@ import { getAttribution } from "@/lib/tracking";
 import { trpc } from "@/lib/trpc";
 import { PERFIL_NAO_PERGUNTADO, validarKit, type CampoKit } from "@/lib/fluenteData";
 
-// Inscrição na aula ao vivo de 3/12/2026 (YouTube). Cada link carimba a origem:
+// Inscrição na aula ao vivo de 9/12/2026, 20h (live 2, YouTube). Cada link carimba a origem:
 // /aula/<canal>?c=<grupo ou peça>, por exemplo /aula/whatsapp?c=wa-girls-tech.
-// O lead vai para lead_contacts (leads.submit) com interest "Aula ao vivo 3/12".
+// O lead vai para lead_contacts (leads.submit) com interest "Aula ao vivo 9/12".
+// A aula de 3/12 (gravação RzwZgjXOnpA, interest "Aula ao vivo 3/12") ficou no histórico do git.
 
 const INK = "#0f3141";
 const TEAL = "#078aa7";
 const MINT = "#61e8bf";
 
-export const AULA_0312 = {
-  titulo: "IA no trabalho: 3 perguntas antes de mandar adiante",
-  quando: "Quinta, 3 de dezembro, às 20h (Brasília)",
-  youtube: "https://www.youtube.com/watch?v=RzwZgjXOnpA",
+export const AULA_0912 = {
+  titulo: "Você já usa IA todo dia? 4 pedidos para pegar a IA inventando",
+  quando: "Quarta, 9 de dezembro, às 20h (Brasília)",
+  youtube: "https://www.youtube.com/watch?v=GRx2HW9EeEc",
   agenda:
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" +
-    encodeURIComponent("Aula ao vivo: IA no trabalho, 3 perguntas antes de mandar adiante") +
-    "&dates=20261203T230000Z/20261204T000000Z" +
+    encodeURIComponent("Aula ao vivo: Você já usa IA todo dia? 4 pedidos para pegar a IA inventando") +
+    "&dates=20261209T230000Z/20261210T000000Z" +
     "&details=" +
-    encodeURIComponent("Ao vivo no YouTube: https://www.youtube.com/watch?v=RzwZgjXOnpA"),
+    encodeURIComponent("Ao vivo no YouTube: https://www.youtube.com/watch?v=GRx2HW9EeEc"),
 };
 
 const CANAIS = ["whatsapp", "instagram", "youtube", "linkedin", "facebook", "email"] as const;
 
-const STORAGE_KEY = "aula0312.inscrito";
+const STORAGE_KEY = "aula0912.inscrito";
 
 function jaInscrito(): boolean {
   try {
@@ -52,10 +53,10 @@ function Confirmado() {
         Inscrição feita. Te espero lá!
       </p>
       <p className="text-sm leading-6 text-slate-600">
-        No dia eu te mando o lembrete. Para não perder, toque em "Lembrar" no YouTube ou ponha na sua agenda agora.
+        A aula é quarta, 9/12, às 20h. Para não perder, toque em "Lembrar" no YouTube ou ponha na sua agenda agora.
       </p>
       <a
-        href={AULA_0312.youtube}
+        href={AULA_0912.youtube}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("aula-youtube")}
@@ -66,7 +67,7 @@ function Confirmado() {
         Abrir a aula no YouTube
       </a>
       <a
-        href={AULA_0312.agenda}
+        href={AULA_0912.agenda}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("aula-agenda")}
@@ -121,10 +122,10 @@ function Formulario({ canal, onFeito }: { canal?: string; onFeito: () => void })
       name: nome,
       email,
       phone: whats,
-      interest: "Aula ao vivo 3/12",
-      message: "Inscrição na aula ao vivo de 3/12/2026, 20h: IA no trabalho, 3 perguntas antes de mandar adiante.",
+      interest: "Aula ao vivo 9/12",
+      message: "Inscrição na aula ao vivo de 9/12/2026, 20h: Você já usa IA todo dia? 4 pedidos para pegar a IA inventando.",
       source: canal ?? attribution.source ?? "aula",
-      campaign: attribution.campaign ?? "aula0312",
+      campaign: attribution.campaign ?? "aula0912",
       howFound: canal ?? attribution.source ?? "",
     });
   };
@@ -159,7 +160,7 @@ function Formulario({ canal, onFeito }: { canal?: string; onFeito: () => void })
         <p className="font-baloo text-xl font-bold" style={{ color: INK }}>
           Garanta o seu lugar
         </p>
-        <p className="mt-1 text-sm text-slate-500">É grátis. Eu te mando o link e o lembrete no dia.</p>
+        <p className="mt-1 text-sm text-slate-500">É grátis. Assim que você se inscrever, o link da aula aparece aqui.</p>
       </div>
       {campo("nome", "Seu nome", nome, setNome, { maxLength: 160, autoComplete: "given-name", enterKeyHint: "next" })}
       {campo("email", "Seu e-mail", email, setEmail, {
@@ -226,15 +227,16 @@ export default function GiselleAula({ canal }: { canal?: string }) {
               Aula ao vivo e gratuita · YouTube
             </p>
             <h1 className="mt-3 font-baloo text-4xl font-bold leading-[1.05] text-white sm:text-5xl">
-              {AULA_0312.titulo}
+              {AULA_0912.titulo}
             </h1>
             <p className="mt-3 text-lg font-bold" style={{ color: MINT }}>
-              {AULA_0312.quando}
+              {AULA_0912.quando}
             </p>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">
-              Você usa a IA, mas fica com aquele receio de mandar algo errado para o chefe ou para o cliente? Em 45
-              minutos, com exemplo real, eu mostro as 3 perguntas que eu faço antes de confiar no que a IA respondeu. Sem
-              termo difícil e sem medo de ficar para trás.
+              Serve para quem está começando e para quem já usa IA todo dia. Em uma hora, ao vivo, eu mostro as 3
+              perguntas que eu faço antes de confiar no que a IA respondeu e 4 pedidos que fazem a IA mostrar onde está
+              supondo ou inventando. No fim, coloco duas IAs lado a lado com a mesma pergunta, para a gente ver o que
+              acontece. Sem termo difícil.
             </p>
             <div className="mt-6 flex items-center gap-4">
               <img

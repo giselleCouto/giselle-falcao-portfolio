@@ -1260,7 +1260,7 @@ function Router() {
         {/* Artigos (conteúdo em lib/artigos.ts; snapshot para robôs em scripts/prerender.ts) */}
         <Route path="/artigos">{() => <GiselleArtigo />}</Route>
         <Route path="/artigos/:slug">{(params) => <GiselleArtigo slug={params.slug} />}</Route>
-        {/* Inscrição na aula ao vivo de 3/12; /aula/<canal>?c=<grupo> carimba a origem */}
+        {/* Inscrição na aula ao vivo de 9/12 (live 2); /aula/<canal>?c=<grupo> carimba a origem */}
         <Route path="/aula">{() => <GiselleAula />}</Route>
         <Route path="/aula/:canal">{(params) => <GiselleAula canal={params.canal} />}</Route>
         <Route path="/fluente">{() => <GiselleFluente />}</Route>
