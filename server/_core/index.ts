@@ -10,6 +10,7 @@ import { serveStatic, setupVite } from "./vite";
 import { registerStorageProxy } from "./storageProxy";
 import { registerStripeWebhook } from "../coursePayments";
 import { registerCourseCertificateRoute } from "../courseCertificate";
+import { registerLiveRedirect } from "../liveRedirect";
 import { registerVoompWebhook } from "../voompWebhook";
 import { registerWhatsAppWebhook } from "../whatsapp/webhook";
 
@@ -67,6 +68,9 @@ async function startServer() {
     }
     next();
   });
+
+  // Link curto das lives (conta o clique por origem e vai para a transmissão)
+  registerLiveRedirect(app);
 
   // Rotas limpas das soluções (redirecionamento server-side, sem expor o host de origem)
   app.get("/solucoes/curral", (_req, res) => res.redirect("https://curral-demo-mq88jbar.manus.space"));
