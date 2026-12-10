@@ -70,6 +70,12 @@ describe("link curto das lives", () => {
     expect(createPageVisitMock.mock.calls[0][0].visitorId).toHaveLength(36);
   });
 
+  it("aceita a origem no caminho (/live/stories)", async () => {
+    const res = await chamar("/live/stories");
+    expect(res.status).toBe(302);
+    expect(createPageVisitMock.mock.calls[0][0]).toMatchObject({ path: "/e/live-stories", source: "stories" });
+  });
+
   it("pré-visualização do WhatsApp redireciona mas não conta", async () => {
     const res = await chamar("/live?src=whatsapp", "WhatsApp/2.23.20.0 A");
     expect(res.status).toBe(302);

@@ -3,7 +3,8 @@ import type { Express, Request } from "express";
 import { createPageVisit } from "./db";
 
 /**
- * Link curto das lives: coutofalcao.com/live?src=whatsapp
+ * Link curto das lives: coutofalcao.com/live/whatsapp (ou giselle.coutofalcao.com/live?src=whatsapp).
+ * O coutofalcao.com (Squarespace) repassa o caminho mas descarta o ?src=, por isso a origem também vale no caminho.
  *
  * Conta o clique (page_visits, caminho /e/live-<src>, que o digest já soma em
  * "eventos") e manda a pessoa para a transmissão. O destino é LIVE_URL (Railway);
@@ -50,13 +51,13 @@ function visitanteDoDia(req: Request): string {
 }
 
 export function registerLiveRedirect(app: Express) {
-  app.get(["/live", "/live/"], (req, res) => {
+  app.get(["/live", "/live/", "/live/:src"], (req, res) => {
     const destino = destinoDaLive();
     res.set("Cache-Control", "no-store");
     res.redirect(302, destino);
 
     if (ehRobo(req.get("user-agent"))) return;
-    const origem = limparOrigem(req.query.src);
+    const origem = limparOrigem(req.params.src ?? req.query.src);
     void createPageVisit({
       path: `/e/live-${origem}`,
       visitorId: visitanteDoDia(req),
