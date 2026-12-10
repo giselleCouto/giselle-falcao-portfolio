@@ -20,7 +20,8 @@ export type Lesson = {
   audioUrl?: string | null;
   /** Embed do Google Slides publicado ou PDF — null = slides ainda não publicados */
   slidesUrl?: string | null;
-  /** Texto da aula (para type = "leitura"), parágrafos separados por \n\n */
+  /** Texto da aula (para type = "leitura"), parágrafos separados por \n\n.
+   *  Parágrafo cercado por ~~~ vira bloco de exemplo; "Passo N. ..." ganha rótulo. */
   content?: string | null;
 };
 

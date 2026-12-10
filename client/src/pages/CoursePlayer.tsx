@@ -332,11 +332,32 @@ function LessonView({
 
   return (
     <div className="space-y-5">
-      {(lesson.content ?? lesson.summary).split("\n\n").map((paragraph, i) => (
-        <p key={i} className="text-base leading-8 text-slate-600">
-          {paragraph}
-        </p>
-      ))}
+      {(lesson.content ?? lesson.summary).split("\n\n").map((bruto, i) => {
+        const paragraph = bruto.trim();
+        // Bloco de exemplo (mensagem, tabela de contas): parágrafo cercado por ~~~
+        if (paragraph.startsWith("~~~")) {
+          return (
+            // w-0 + min-w-full: o bloco rola por dentro e não alarga a coluna no celular
+            <pre key={i} className="w-0 min-w-full overflow-x-auto rounded-2xl bg-[#1a1333] p-4 text-[13px] leading-6 text-violet-50">
+              <code>{paragraph.replace(/^~~~\n?/, "").replace(/\n?~~~$/, "")}</code>
+            </pre>
+          );
+        }
+        // Aulas passo a passo: "Passo 3. ..." ganha o rótulo em destaque
+        const passo = paragraph.match(/^(Passo \d+\.)\s([\s\S]*)$/);
+        return (
+          <p key={i} className="text-base leading-8 text-slate-600">
+            {passo ? (
+              <>
+                <strong className="mr-2 rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-[#5b21b6]">{passo[1].slice(0, -1)}</strong>
+                {passo[2]}
+              </>
+            ) : (
+              paragraph
+            )}
+          </p>
+        );
+      })}
     </div>
   );
 }
@@ -673,8 +694,8 @@ export default function CoursePlayer({ slug }: { slug: string }) {
 
       {/* Player */}
       <section className="container grid gap-8 py-12 lg:grid-cols-[0.85fr_1.15fr]">
-        {/* Trilha de módulos */}
-        <div className="space-y-3">
+        {/* Trilha de módulos (min-w-0: título longo não alarga a coluna e espreme a leitura) */}
+        <div className="min-w-0 space-y-3">
           {course.modules.map((module, mi) => {
             const unlocked = course.free || module.free;
             const isActive = module.id === (activeModule?.id ?? "");
