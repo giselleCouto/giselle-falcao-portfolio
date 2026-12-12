@@ -43,6 +43,37 @@ export function validarKit(dados: { nome: string; email: string }) {
   return erros;
 }
 
+// Material próprio de cada episódio, prometido no vídeo e liberado pelo mesmo
+// formulário do kit. A descrição do episódio aponta para /fluente/youtube?c=epNN:
+// quem chega por esse link vê o material do episódio em destaque.
+export type MaterialEpisodio = {
+  c: string;
+  ep: string;
+  titulo: string;
+  texto: string;
+  arquivos: { rotulo: string; href: string; tipo: "PDF" | "Planilha" }[];
+};
+
+export const materiaisEpisodio: MaterialEpisodio[] = [
+  {
+    c: "ep04",
+    ep: "Ep. 4",
+    titulo: "Ficha da tarefa em 6 linhas",
+    texto: "A ficha em branco e preenchida, o follow-up do episódio do começo ao fim e a biblioteca para as suas 3 tarefas.",
+    arquivos: [
+      { rotulo: "Ficha + exemplo (3 páginas)", href: "/iscas/ep04/Ficha-da-Tarefa-Fluente-em-IA-Ep4.pdf", tipo: "PDF" },
+      { rotulo: "Biblioteca de fichas", href: "/iscas/ep04/Biblioteca-de-fichas-Fluente-em-IA-Ep4.xlsx", tipo: "Planilha" },
+    ],
+  },
+];
+
+/** Material do episódio pelo ?c= do link (ep04, EP04, ep04-descricao...). */
+export function materialDoLink(c?: string | null) {
+  const chave = (c ?? "").trim().toLowerCase();
+  if (!chave) return undefined;
+  return materiaisEpisodio.find((m) => chave === m.c || chave.startsWith(`${m.c}-`));
+}
+
 export const fluente = {
   selo: "NOKAHI EDU · Série Fluente em IA",
   titulo: "Use IA com critério, não só com pressa.",

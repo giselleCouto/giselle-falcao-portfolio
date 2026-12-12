@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { CheckCircle2, Download, ExternalLink, FileText, Loader2, Play, Share2, Youtube } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, FileSpreadsheet, FileText, Loader2, Play, Share2, Youtube } from "lucide-react";
 import { toast } from "sonner";
 import GiselleLayout from "@/components/giselle/GiselleLayout";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -14,7 +14,10 @@ import {
   condicaoPrimeiraTurmaAtiva,
   fluente,
   kitPdfUrl,
+  materialDoLink,
+  materiaisEpisodio,
   validarKit,
+  type MaterialEpisodio,
   type CampoKit,
   type FluenteCanal,
 } from "@/lib/fluenteData";
@@ -67,7 +70,44 @@ function compartilhar() {
   window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`, "_blank", "noopener,noreferrer");
 }
 
-function KitLiberado({ pdf }: { pdf: string }) {
+function MaterialDoEpisodio({ m, destaque }: { m: MaterialEpisodio; destaque: boolean }) {
+  return (
+    <div
+      className={`mt-6 rounded-2xl p-5 text-left ${destaque ? "border-2 border-[#61e8bf] bg-[#0f3141]" : "border border-slate-200 bg-white"}`}
+    >
+      <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: destaque ? MINT : TEAL }}>
+        Material do {m.ep}
+      </p>
+      <p className={`mt-1 font-baloo text-lg font-bold ${destaque ? "text-white" : ""}`} style={destaque ? undefined : { color: INK }}>
+        {m.titulo}
+      </p>
+      <p className={`mt-1 text-sm leading-6 ${destaque ? "text-slate-300" : "text-slate-600"}`}>{m.texto}</p>
+      <div className="mt-4 grid gap-2">
+        {m.arquivos.map((a) => (
+          <a
+            key={a.href}
+            href={a.href}
+            download
+            data-cta={`material-${m.c}-${a.tipo.toLowerCase()}`}
+            onClick={() => trackEvent(`material-${m.c}`)}
+            className={`inline-flex items-center justify-between gap-3 rounded-full px-5 py-3 text-sm font-bold transition hover:brightness-110 ${
+              destaque ? "bg-white text-[#0f3141]" : "text-white"
+            }`}
+            style={destaque ? undefined : { backgroundColor: INK }}
+          >
+            <span className="inline-flex items-center gap-2">
+              {a.tipo === "PDF" ? <FileText className="size-4" /> : <FileSpreadsheet className="size-4" />}
+              {a.rotulo}
+            </span>
+            <span className="text-xs font-semibold opacity-70">{a.tipo}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function KitLiberado({ pdf, materialEp }: { pdf: string; materialEp?: MaterialEpisodio }) {
   const condicao = condicaoPrimeiraTurmaAtiva();
   const preco = precoAtual(fluenteCompleto.precos);
   return (
@@ -102,6 +142,10 @@ function KitLiberado({ pdf }: { pdf: string }) {
         Abrir no navegador
         <ExternalLink className="size-3.5" />
       </a>
+      {/* Material de cada episódio: o do link (?c=ep04) primeiro e em destaque */}
+      {[...(materialEp ? [materialEp] : []), ...materiaisEpisodio.filter((m) => m !== materialEp)].map((m) => (
+        <MaterialDoEpisodio key={m.c} m={m} destaque={m === materialEp} />
+      ))}
       <div className="mt-6 grid gap-3 border-t border-slate-100 pt-6 sm:grid-cols-2">
         <a
           href={fluente.youtube}
@@ -361,6 +405,10 @@ export default function GiselleFluente({ canal }: { canal?: string }) {
   const [liberado, setLiberado] = useState(() => jaBaixou());
   const pdf = useMemo(() => kitPdfUrl(), []);
   const primeiraTurma = condicaoPrimeiraTurmaAtiva();
+  const materialEp = useMemo(
+    () => (typeof window === "undefined" ? undefined : materialDoLink(new URLSearchParams(window.location.search).get("c"))),
+    [],
+  );
 
   return (
     <GiselleLayout>
@@ -376,6 +424,12 @@ export default function GiselleFluente({ canal }: { canal?: string }) {
               Use IA com <span style={{ color: MINT }}>critério</span>, não só com pressa.
             </h1>
             <p className="mt-3 max-w-xl text-base leading-7 text-slate-300 sm:mt-5 sm:text-lg sm:leading-8">{fluente.sub}</p>
+            {materialEp && (
+              <p className="mt-4 max-w-xl rounded-2xl border border-[#61e8bf]/40 bg-white/5 px-4 py-3 text-sm leading-6 text-slate-200">
+                <b style={{ color: MINT }}>Veio do {materialEp.ep}?</b> {materialEp.titulo}: {materialEp.texto.charAt(0).toLowerCase()}
+                {materialEp.texto.slice(1)} {liberado ? "Já está liberado, junto com o kit." : "Libera junto com o kit, no mesmo formulário."}
+              </p>
+            )}
             {!liberado && <VideoDoKit />}
             {/* No celular a lista fica só em "Por dentro do kit", para o formulário subir */}
             <ol className="mt-7 hidden space-y-2.5 lg:block">
@@ -392,7 +446,7 @@ export default function GiselleFluente({ canal }: { canal?: string }) {
           </motion.div>
           <div id="kit" className="scroll-mt-24">
             {liberado ? (
-              <KitLiberado pdf={pdf} />
+              <KitLiberado pdf={pdf} materialEp={materialEp} />
             ) : (
               <FormularioKit canal={canalValido} onLiberado={() => setLiberado(true)} />
             )}
