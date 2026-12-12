@@ -65,7 +65,7 @@ export const artigos: Artigo[] = [
       {
         ul: [
           "Especialização (inclui o MBA): pós-graduação lato sensu, com no mínimo 360 horas, para quem já tem graduação. Certificado emitido por instituição credenciada.",
-          "Curso de extensão universitária: oferecido por uma instituição de ensino superior, com carga horária menor e, em geral, sem exigência de graduação. Não é pós-graduação, mas tem certificado da instituição.",
+          "Curso de extensão universitária: oferecido por uma instituição de ensino superior, com carga horária menor. Cada instituição define se pede graduação concluída. Não é pós-graduação, mas tem certificado da instituição.",
           "Curso livre: não é regulado pelo MEC. Pode ser excelente para aprender uma habilidade rápida, mas não vale como pós.",
         ],
       },
@@ -111,7 +111,7 @@ export const artigos: Artigo[] = [
       },
       {
         q: "Curso de extensão em IA vale como pós-graduação?",
-        a: "Não. A extensão universitária tem certificado da instituição, mas não é pós-graduação. Ela é útil para aprender um tema específico em menos tempo e, em geral, não exige graduação.",
+        a: "Não. A extensão universitária tem certificado da instituição, mas não é pós-graduação. Ela é útil para aprender um tema específico em menos tempo. Algumas pedem graduação concluída, outras não: confira a regra de cada curso antes de se inscrever.",
       },
     ],
     fontes: [

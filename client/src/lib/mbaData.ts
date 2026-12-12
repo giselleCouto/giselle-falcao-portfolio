@@ -180,7 +180,7 @@ export const mba = {
   ],
   naoEPara: [
     "Quem quer aprender a programar: o MBA não ensina código.",
-    "Quem ainda não tem graduação concluída. Nesse caso, comece pela extensão Do Dado ao Valor, que não exige.",
+    "Quem ainda não tem graduação concluída. Nesse caso, comece pelo curso livre Fluente em IA, que qualquer pessoa pode fazer.",
   ],
 
   // ---- Corpo docente (PPC v3)
@@ -193,7 +193,7 @@ export const mba = {
 
   faq: [
     { q: "Preciso saber programar?", a: "Não. O MBA é para quem decide e lidera. Ele exige alfabetização em dados, IA, risco e decisão, e isso é desenvolvido ao longo do curso, a começar pela disciplina de Fundamentos Quantitativos, que não pede cálculo." },
-    { q: "Preciso ter graduação?", a: "Sim: graduação concluída, em qualquer área, com diploma registrado. Se você ainda não tem, a extensão Do Dado ao Valor não exige graduação e é uma boa porta de entrada." },
+    { q: "Preciso ter graduação?", a: "Sim: graduação concluída, em qualquer área, com diploma registrado. Se você ainda não tem, o curso livre Fluente em IA não exige graduação e é uma boa porta de entrada." },
     { q: "Qual é o certificado?", a: "Certificado de especialização lato sensu emitido pela Anhanguera, instituição credenciada pelo MEC, acompanhado de histórico escolar. Para receber, são 75% de frequência e nota 7 ou mais em todas as disciplinas." },
     { q: "Quanto tempo preciso por semana?", a: "Uma nova disciplina abre a cada mês. Para acompanhar esse ritmo, conte com cerca de 10 horas por semana. As aulas são gravadas, então você escolhe os dias e os horários." },
     { q: "Tem aula ao vivo?", a: "Sim, uma por mês, de tema transversal, pelo Google Meet. Ela fica gravada no ambiente do curso para quem não puder assistir na hora." },

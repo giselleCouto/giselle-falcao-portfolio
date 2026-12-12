@@ -24,8 +24,8 @@ export const doDadoAoValor = {
   // Primeira tela no celular: uma linha de promessa e o formato em uma linha
   promessa: "Letramento em Dados e IA para decidir com critério, qualquer que seja o seu cargo.",
   emResumo: "40 h · 100% on-line · aulas de 3 a 12 minutos",
-  sub: "Um curso de extensão universitária de 40 h, 100% on-line, em aulas de 3 a 12 minutos. É letramento em Dados e IA para decidir com critério, qualquer que seja o seu cargo, sem programação e sem exigência de graduação.",
-  fatos: ["40 h · 100% on-line", "48 aulas de 3 a 12 minutos", "Sem programação", "Sem exigência de graduação"],
+  sub: "Um curso de extensão universitária de 40 h, 100% on-line, em aulas de 3 a 12 minutos. É letramento em Dados e IA para decidir com critério, qualquer que seja o seu cargo, sem programação. Para quem tem graduação concluída, em qualquer área.",
+  fatos: ["40 h · 100% on-line", "48 aulas de 3 a 12 minutos", "Sem programação", "Para quem tem graduação"],
   certificado: "Certificado de extensão universitária emitido pela Anhanguera, instituição credenciada pelo MEC.",
 
   precos: {
@@ -181,10 +181,10 @@ export const doDadoAoValor = {
 
   faq: [
     { q: "Preciso saber programar?", a: "Não. O curso é todo em linguagem de negócio, com exemplos do dia a dia e planilhas simples." },
-    { q: "Preciso ter faculdade?", a: "Não. A extensão não exige graduação. Basta ter interesse em aplicar dados e IA no trabalho ou nos negócios." },
+    { q: "Preciso ter faculdade?", a: "Sim: graduação concluída, em qualquer área. Se você ainda não tem, comece pelo curso livre Fluente em IA, que qualquer pessoa pode fazer." },
     { q: "Qual é o certificado?", a: "Certificado de extensão universitária emitido pela Anhanguera, instituição credenciada pelo MEC. Ele é emitido quando você conclui 75% do curso." },
     { q: "Quanto tempo leva?", a: "São 40 h ao todo, com aulas de 3 a 12 minutos que ficam disponíveis 24 horas por dia. Você define o seu ritmo, e o conteúdo cabe na rotina de quem trabalha." },
-    { q: "Qual a diferença para o MBA?", a: "A extensão tem 40 h, não exige graduação e dá o letramento para decidir sobre projetos de Dados e IA. O MBA Executivo é uma especialização lato sensu de 380 h em 12 meses, para quem tem graduação e vai liderar a estratégia de IA. A extensão é a porta de entrada do MBA." },
+    { q: "Qual a diferença para o MBA?", a: "A extensão tem 40 h e dá o letramento para decidir sobre projetos de Dados e IA. O MBA Executivo é uma especialização lato sensu de 380 h em 12 meses, para quem vai liderar a estratégia de IA. Os dois pedem graduação concluída, em qualquer área. A extensão é a porta de entrada do MBA." },
     { q: "Como tiro dúvidas?", a: "No grupo da turma no WhatsApp, mediado pela Giselle, nos plantões de terça e quinta e pelo e-mail giselle@coutofalcao.com." },
     { q: "Quando começa?", a: "A Turma 01 começa em 25/01/2027. As inscrições vão até 22/01/2027." },
     { q: "Como é o pagamento?", a: "Pelo checkout da Voomp Creators, à vista ou em até 12× no cartão." },

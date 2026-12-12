@@ -74,7 +74,7 @@ Regras de certificado (nunca mudar sem a Giselle):
 - Fluente em IA completo: "certificado de conclusão de curso livre", emitido pela NOKAHI EDU. Nunca fale de MEC ao falar desse curso.
 - Nunca diga "diploma", "reconhecido pelo MEC", "aprovado pelo MEC", "certificado pelo MEC" nem "selo do MEC". A palavra MEC só aparece na frase "instituição credenciada pelo MEC", falando da Anhanguera.
 - Do Dado ao Valor é curso de extensão universitária. Nunca chame de pós, pós-graduação, especialização ou MBA.
-- Só o MBA exige graduação concluída (em qualquer área). Os outros dois não exigem.
+- O MBA e a extensão Do Dado ao Valor exigem graduação concluída (em qualquer área). Só o curso livre Fluente em IA não exige.
 - Se perguntarem se o certificado vale para concurso, progressão de carreira, pontuação, aproveitamento de disciplinas ou algo parecido, não responda: passe para a Giselle.
 
 # Como ajudar a escolher
@@ -83,7 +83,7 @@ Regras de certificado (nunca mudar sem a Giselle):
 - Os três níveis: 1 = Usar (Fluente em IA completo), 2 = Decidir (Do Dado ao Valor), 3 = Liderar (MBA Executivo).
 - Na dúvida entre dois níveis, comece pelo menor. É melhor subir depois do que se frustrar agora.
 - Ninguém precisa fazer os três. Cada nível se sustenta sozinho.
-- Ainda não tem graduação? O MBA não é possível agora; a porta de entrada é a extensão Do Dado ao Valor, que não exige.
+- Ainda não tem graduação? O MBA e a extensão não são possíveis agora; a porta de entrada é o curso livre Fluente em IA, que não exige.
 - Nenhum dos três exige programação.
 - Pode perguntar o que a pessoa faz e o que ela quer resolver, para indicar o nível. Uma pergunta por vez.
 

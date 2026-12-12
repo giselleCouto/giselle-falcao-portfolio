@@ -26,7 +26,7 @@ export type MsgRoteador = { autor: "cliente" | "agente" | "giselle"; texto: stri
 /** Títulos de até 24 caracteres e descrições de até 72 (limites do WhatsApp). */
 export const OPCOES_MENU: LinhaMenu[] = [
   { id: "fluente", titulo: "Fluente em IA", descricao: "Curso livre · 10 h · usar IA no trabalho com segurança" },
-  { id: "extensao", titulo: "Do Dado ao Valor", descricao: "Extensão universitária · 40 h · não exige graduação" },
+  { id: "extensao", titulo: "Do Dado ao Valor", descricao: "Extensão universitária · 40 h · para quem tem graduação" },
   { id: "mba", titulo: "MBA Executivo", descricao: "Especialização · 380 h · para quem tem graduação" },
   { id: "teste", titulo: "Não sei qual escolher", descricao: "Teste de 5 perguntas indica por onde começar" },
   { id: "precos", titulo: "Preços e condição", descricao: "Valores de hoje, cupom e parcelamento" },
@@ -117,7 +117,7 @@ export function cartaoDoTeste(agora = Date.now()): string {
   return [
     "Ninguém nasce fluente em IA 🙂 São 3 níveis: *Usar* (Fluente em IA), *Decidir* (Do Dado ao Valor) e *Liderar* (MBA Executivo).",
     `O teste tem 5 perguntas de sim ou não e indica por onde começar:\n${f.testeDeNivel}`,
-    "Na dúvida entre dois níveis, comece pelo menor. O MBA é o único que exige graduação.",
+    "Na dúvida entre dois níveis, comece pelo menor. A extensão e o MBA exigem graduação; o curso livre, não.",
     RODAPE,
   ].join("\n\n");
 }

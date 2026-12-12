@@ -708,7 +708,7 @@ routes.push({
     { p: `${mba.notaLegal} ${turmaNotaEmpresa}` },
     {
       links: [
-        ["Extensão Do Dado ao Valor (40 h, sem exigência de graduação)", "/do-dado-ao-valor"],
+        ["Extensão Do Dado ao Valor (40 h, para quem tem graduação)", "/do-dado-ao-valor"],
         ["Kit de Letramento Fluente em IA (grátis)", "/fluente"],
       ],
     },
@@ -741,7 +741,7 @@ routes.push({
   ],
   title: "Do Dado ao Valor: curso de extensão em Dados e IA, sem hype | NOKAHI EDU · Giselle Falcão",
   description:
-    "Letramento em Dados e IA para decidir com critério: o que é um projeto de IA, quando ele dá retorno e como atuar na transformação. 40 h, 100% on-line, sem programação e sem exigência de graduação.",
+    "Letramento em Dados e IA para decidir com critério: o que é um projeto de IA, quando ele dá retorno e como atuar na transformação. 40 h, 100% on-line, sem programação, para quem tem graduação concluída em qualquer área.",
   h1: `${ddv.tituloInicio} ${ddv.tituloDestaque}`,
   image: `${ORIGIN}/nokahi-edu/og-do-dado-ao-valor.jpg`,
   blocks: [

@@ -113,7 +113,7 @@ describe("Ninguém nasce fluente: dados do lançamento", () => {
 
     const extensao = JSON.stringify(getNivel(2)).toLowerCase();
     expect(extensao).not.toMatch(/\bpós\b|especializa|mba/);
-    expect(extensao).toContain("sem exigência de graduação");
+    expect(getNivel(2).paraQuem).toContain("graduação concluída");
     expect(getNivel(3).paraQuem).toContain("graduação concluída");
   });
 });

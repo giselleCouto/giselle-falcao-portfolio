@@ -9,7 +9,7 @@
 // - Certificado: "emitido pela Anhanguera, instituição credenciada pelo MEC".
 //   Nunca "diploma" nem "reconhecido pelo MEC".
 // - Extensão: nunca chamar de "pós", "especialização" ou "MBA de 40 h".
-//   Só o MBA exige graduação.
+//   O MBA e a extensão exigem graduação; o curso livre não.
 // - Sem contagem regressiva, sem promessa de cargo, salário ou retorno. A única
 //   urgência é a data real: condição até 12/12/2026, inscrições até 22/01/2027.
 // - Tom amigável e coletivo, confiança acima de tudo; preço sempre visível.

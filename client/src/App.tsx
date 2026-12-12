@@ -518,7 +518,7 @@ function RouteSeo() {
       // Páginas de vendas da Turma 01 (NOKAHI EDU) — extensão Do Dado ao Valor
       title = "Do Dado ao Valor: curso de extensão em Dados e IA, sem hype | NOKAHI EDU · Giselle Falcão";
       description =
-        "Letramento em Dados e IA para decidir com critério: o que é um projeto de IA, quando ele dá retorno e como atuar na transformação. 40 h, 100% on-line, aulas de 3 a 12 minutos, sem programação e sem exigência de graduação. Certificado emitido pela Anhanguera, instituição credenciada pelo MEC.";
+        "Letramento em Dados e IA para decidir com critério: o que é um projeto de IA, quando ele dá retorno e como atuar na transformação. 40 h, 100% on-line, aulas de 3 a 12 minutos, sem programação, para quem tem graduação concluída em qualquer área. Certificado emitido pela Anhanguera, instituição credenciada pelo MEC.";
       keywords =
         "curso de IA, letramento em IA, curso de extensão em inteligência artificial, IA para gestores, ROI de IA, IA sem hype, Do Dado ao Valor, NOKAHI EDU, Giselle Falcão";
       upsertJsonLd("nokahi-edu-oferta-schema", {

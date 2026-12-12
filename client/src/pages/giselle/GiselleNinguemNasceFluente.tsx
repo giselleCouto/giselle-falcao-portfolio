@@ -537,7 +537,7 @@ function PainelNivel({
               {nnf.regras.map((r) => (
                 <p key={r}>{r}</p>
               ))}
-              {nivel.id === 3 ? <p className="font-semibold text-slate-600">{nnf.regraSemGraduacao}</p> : null}
+              {nivel.id >= 2 ? <p className="font-semibold text-slate-600">{nnf.regraSemGraduacao}</p> : null}
             </div>
           </div>
 

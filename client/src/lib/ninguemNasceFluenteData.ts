@@ -10,8 +10,8 @@
 // - Certificado: "emitido pela Anhanguera, instituição credenciada pelo MEC".
 //   Nunca "diploma" nem "reconhecido pelo MEC". Curso livre: "certificado de
 //   conclusão de curso livre".
-// - Extensão: nunca "pós", "especialização" ou "MBA de 40 h". Só o MBA exige
-//   graduação.
+// - Extensão: nunca "pós", "especialização" ou "MBA de 40 h". O MBA e a
+//   extensão exigem graduação; só o curso livre não exige.
 // - Sem contagem regressiva, sem promessa de cargo, salário ou retorno. A única
 //   urgência é a data real: condição até 12/12/2026, inscrições até 22/01/2027.
 
@@ -138,7 +138,7 @@ export const niveis: Nivel[] = [
     ],
     certificado:
       "Certificado de extensão universitária emitido pela Anhanguera, instituição credenciada pelo MEC.",
-    paraQuem: "Qualquer pessoa pode fazer, sem exigência de graduação.",
+    paraQuem: "Para quem tem graduação concluída, em qualquer área.",
     precos: {
       primeiraTurma: { avista: "R$ 1.750", parcelado: "12× de R$ 175,00" },
       regular: { avista: "R$ 2.500", parcelado: "12× de R$ 250,00" },
@@ -266,10 +266,10 @@ export const nnf = {
     "Na dúvida entre dois níveis, comece pelo menor. É melhor subir depois do que se frustrar agora.",
     "Ninguém precisa fazer os três. Cada nível se sustenta sozinho.",
   ],
-  regraSemGraduacao: "Ainda não tem graduação? Comece pelo nível 2, que não exige.",
+  regraSemGraduacao: "Ainda não tem graduação? Comece pelo nível 1, que não exige.",
   faq: [
     { q: "Preciso saber programar?", a: "Não. Nenhum dos três exige." },
-    { q: "Preciso ter faculdade?", a: "Só para o MBA. O curso livre e a extensão não exigem." },
+    { q: "Preciso ter faculdade?", a: "Para a extensão e o MBA, sim: graduação concluída, em qualquer área. O curso livre não exige." },
     { q: "Qual eu faço?", a: "Escolha a frase que parece com você. Na dúvida, chame a Giselle no WhatsApp." },
     { q: "E se eu não tiver tempo?", a: "As aulas são gravadas, e você assiste no seu ritmo." },
   ],
