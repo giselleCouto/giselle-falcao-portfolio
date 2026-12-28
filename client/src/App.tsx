@@ -476,7 +476,7 @@ function RouteSeo() {
     ) {
       title = "Ninguém nasce fluente em IA: em qual nível você está? | Turma 01 · NOKAHI EDU";
       description =
-        "Fluência em IA tem três níveis: usar, decidir e liderar. Escolha a frase que parece com você ou faça o teste de 5 perguntas e veja por qual curso começar. Turma 01 começa em 25/01/2027.";
+        "Fluência em IA tem três níveis: usar, decidir e liderar. Escolha a frase que parece com você ou faça o teste de 5 perguntas e veja por qual curso começar. Turma 01 começa em 15/02/2027.";
       keywords =
         "Ninguém nasce fluente, fluência em IA, curso de IA, letramento em IA, Do Dado ao Valor, MBA em estratégia de IA, NOKAHI EDU, Giselle Falcão";
     } else if (

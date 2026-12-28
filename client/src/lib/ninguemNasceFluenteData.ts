@@ -13,7 +13,7 @@
 // - Extensão: nunca "pós", "especialização" ou "MBA de 40 h". O MBA e a
 //   extensão exigem graduação; só o curso livre não exige.
 // - Sem contagem regressiva, sem promessa de cargo, salário ou retorno. A única
-//   urgência é a data real: condição até 12/12/2026, inscrições até 22/01/2027.
+//   urgência é a data real: condição até 12/12/2026, inscrições até 12/02/2027.
 
 import { condicaoPrimeiraTurmaAtiva } from "./fluenteData";
 
@@ -68,8 +68,8 @@ export const WHATSAPP_LANCAMENTO: string | null = "5531982280551";
 
 // ===================================================================
 
-/** Fim das inscrições da Turma 01 (22/01/2027, 23h59 em Brasília) */
-const FIM_INSCRICOES = new Date("2027-01-23T00:00:00-03:00").getTime();
+/** Fim das inscrições da Turma 01 (12/02/2027, 23h59 em Brasília) */
+const FIM_INSCRICOES = new Date("2027-02-13T00:00:00-03:00").getTime();
 
 export function inscricoesAbertas(agora = Date.now()) {
   return agora < FIM_INSCRICOES;
@@ -77,8 +77,8 @@ export function inscricoesAbertas(agora = Date.now()) {
 
 export const turma = {
   nome: "Turma 01",
-  inicio: "25/01/2027",
-  fimInscricoes: "22/01/2027",
+  inicio: "15/02/2027",
+  fimInscricoes: "12/02/2027",
   fimCondicao: "12/12/2026",
   inicioRegular: "13/12/2026",
   atendimento: "A Giselle responde pessoalmente, de segunda a sexta, das 8h às 18h.",

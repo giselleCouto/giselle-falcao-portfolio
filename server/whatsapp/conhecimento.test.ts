@@ -5,7 +5,7 @@ import { fatosDoDia, formatarReais, montarPromptDoSistema, relogioBrasilia } fro
 const ANTES = Date.parse("2026-11-23T14:00:00-03:00");
 const ULTIMO_MINUTO = Date.parse("2026-12-12T23:59:00-03:00");
 const DEPOIS = Date.parse("2026-12-13T00:00:00-03:00");
-const FECHOU = Date.parse("2027-01-23T00:00:00-03:00");
+const FECHOU = Date.parse("2027-02-13T00:00:00-03:00");
 
 /** Parcela da Tabela Price da Voomp (2,923% a.m.), arredondada ao centavo. */
 const price = (valor: number, n = 12, i = 0.02923) => Math.round(((valor * i) / (1 - (1 + i) ** -n)) * 100);
@@ -44,7 +44,7 @@ describe("preços, cupons e links que o agente pode citar", () => {
     }
   });
 
-  it("depois de 22/01/2027 não há link de inscrição", () => {
+  it("depois de 12/02/2027 não há link de inscrição", () => {
     const f = fatosDoDia(FECHOU);
     expect(f.fase).toBe("inscricoes_encerradas");
     expect(Object.values(f.cursos).every((c) => c.linkInscricao === null)).toBe(true);
@@ -85,10 +85,10 @@ describe("prompt do agente (base-de-conhecimento.md + dados do site)", () => {
     expect(p).toContain("terminou em 12/12/2026 e não reabre");
   });
 
-  it("depois de 22/01/2027 não traz link de checkout", () => {
+  it("depois de 12/02/2027 não traz link de checkout", () => {
     const p = montarPromptDoSistema(FECHOU);
     expect(p).not.toContain("pay.voompcreators.com.br");
-    expect(p).toContain("encerraram em 22/01/2027");
+    expect(p).toContain("encerraram em 12/02/2027");
   });
 
   it("traz as regras de certificado e não chama a Giselle de doutora", () => {

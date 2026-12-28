@@ -64,7 +64,7 @@ function linhaPreco(f: Fatos, id: CursoId): string {
 function linhaInscricao(f: Fatos, id: CursoId): string {
   const c = f.cursos[id];
   if (!c.linkInscricao) {
-    return `As inscrições da Turma 01 encerraram em 22/01/2027. Para saber da próxima turma, responda *Giselle*.\nPágina do curso: ${c.pagina}`;
+    return `As inscrições da Turma 01 encerraram em 12/02/2027. Para saber da próxima turma, responda *Giselle*.\nPágina do curso: ${c.pagina}`;
   }
   return `Inscrição${f.condicaoAtiva ? " (o cupom já vai no link)" : ""}:\n${c.linkInscricao}\nPágina do curso: ${c.pagina}`;
 }
@@ -91,7 +91,7 @@ export function cartaoDoCurso(id: CursoId, agora = Date.now()): string {
       mba.certificado
     );
   }
-  partes.push(linhaPreco(f, id), `Início das aulas: 25/01/2027.`, linhaInscricao(f, id), RODAPE);
+  partes.push(linhaPreco(f, id), `Início das aulas: 15/02/2027.`, linhaInscricao(f, id), RODAPE);
   return partes.join("\n\n");
 }
 

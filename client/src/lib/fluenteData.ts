@@ -145,7 +145,7 @@ export const fluente = {
     texto:
       "Extensão universitária de 40 h em 4 semanas, 100% on-line, sem programação, para quem tem graduação concluída em qualquer área. Você leva uma iniciativa da sua empresa até a diretoria, com tese de valor, critérios de prova, riscos e roadmap, e termina com o seu AI Value & Risk Canvas.",
     certificado: "Certificado de extensão universitária emitido pela Anhanguera, instituição credenciada pelo MEC.",
-    turma: "Primeira turma começa em 25/01/2027, com inscrições até 22/01/2027.",
+    turma: "Primeira turma começa em 15/02/2027, com inscrições até 12/02/2027.",
     condicao: "Condição de primeira turma até 12/12/2026: os valores estão na última página do kit.",
   },
 

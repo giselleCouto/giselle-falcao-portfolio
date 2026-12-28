@@ -19,17 +19,17 @@ const pagoNaBlackFriday = new Date("2026-11-28T15:00:00-03:00");
 const dia = (iso: string) => new Date(`${iso}T12:00:00-03:00`);
 
 describe("turma e prazo", () => {
-  it("quem paga até 22/01/2027 entra na Turma 01, que começa em 25/01/2027", () => {
+  it("quem paga até 12/02/2027 entra na Turma 01, que começa em 15/02/2027", () => {
     const t = turmaDaInscricao(MBA, pagoNaBlackFriday);
     expect(t.codigo).toBe("T01");
     expect(t.ano).toBe(2027);
-    expect(t.inicio.toISOString()).toBe("2027-01-25T03:00:00.000Z");
-    expect(t.prazo.toISOString()).toBe("2028-01-25T03:00:00.000Z"); // MBA: 12 meses
+    expect(t.inicio.toISOString()).toBe("2027-02-15T03:00:00.000Z");
+    expect(t.prazo.toISOString()).toBe("2028-02-15T03:00:00.000Z"); // MBA: 12 meses
   });
 
   it("prazos máximos: extensão em até 4 meses e curso livre em até 3 semanas", () => {
-    expect(turmaDaInscricao(EXTENSAO, pagoNaBlackFriday).prazo.toISOString()).toBe("2027-05-25T03:00:00.000Z");
-    expect(turmaDaInscricao(FLUENTE, pagoNaBlackFriday).prazo.toISOString()).toBe("2027-02-15T03:00:00.000Z");
+    expect(turmaDaInscricao(EXTENSAO, pagoNaBlackFriday).prazo.toISOString()).toBe("2027-06-15T03:00:00.000Z");
+    expect(turmaDaInscricao(FLUENTE, pagoNaBlackFriday).prazo.toISOString()).toBe("2027-03-08T03:00:00.000Z");
   });
 
   it("quem paga depois entra na entrada contínua do mês, começando no dia do pagamento", () => {
@@ -57,16 +57,16 @@ describe("situação no curso", () => {
   });
 
   it("cursando enquanto avança; em risco com 30 dias sem avançar", () => {
-    const avancou = { progressoPct: 20, ultimoAvancoAt: dia("2027-03-01") };
-    expect(situacaoAcademica(paga, avancou, dia("2027-03-20"))?.situacao).toBe("cursando");
-    const r = situacaoAcademica(paga, avancou, dia("2027-04-01"));
+    const avancou = { progressoPct: 20, ultimoAvancoAt: dia("2027-03-22") };
+    expect(situacaoAcademica(paga, avancou, dia("2027-04-10"))?.situacao).toBe("cursando");
+    const r = situacaoAcademica(paga, avancou, dia("2027-04-22"));
     expect(r?.situacao).toBe("em_risco");
     expect(r?.diasSemAvanco).toBe(31);
   });
 
   it("quem nunca avançou entra em risco 30 dias depois do início da turma", () => {
-    expect(situacaoAcademica(paga, null, dia("2027-02-15"))?.situacao).toBe("cursando");
-    expect(situacaoAcademica(paga, null, dia("2027-02-26"))?.situacao).toBe("em_risco");
+    expect(situacaoAcademica(paga, null, dia("2027-03-08"))?.situacao).toBe("cursando");
+    expect(situacaoAcademica(paga, null, dia("2027-03-19"))?.situacao).toBe("em_risco");
   });
 
   it("100%, data de conclusão ou aprovação = concluiu, mesmo depois do prazo", () => {
@@ -77,7 +77,7 @@ describe("situação no curso", () => {
   });
 
   it("prazo da turma vencido sem 100% nem aprovação = não concluiu", () => {
-    expect(situacaoAcademica(paga, { progressoPct: 80, ultimoAvancoAt: dia("2028-01-10") }, dia("2028-02-01"))?.situacao).toBe(
+    expect(situacaoAcademica(paga, { progressoPct: 80, ultimoAvancoAt: dia("2028-01-31") }, dia("2028-02-22"))?.situacao).toBe(
       "nao_concluiu"
     );
   });
@@ -89,30 +89,30 @@ describe("situação no curso", () => {
     );
   });
 
-  it("curso livre: 7 dias parado já é risco; o prazo de 3 semanas vence em 15/02/2027", () => {
+  it("curso livre: 7 dias parado já é risco; o prazo de 3 semanas vence em 08/03/2027", () => {
     const fluente = { status: "pago", productId: FLUENTE, paidAt: pagoNaBlackFriday };
-    const avancou = { progressoPct: 60, ultimoAvancoAt: dia("2027-02-03") };
-    expect(situacaoAcademica(fluente, avancou, dia("2027-02-08"))?.situacao).toBe("cursando");
-    const parado = situacaoAcademica(fluente, avancou, dia("2027-02-11"));
+    const avancou = { progressoPct: 60, ultimoAvancoAt: dia("2027-02-24") };
+    expect(situacaoAcademica(fluente, avancou, dia("2027-03-01"))?.situacao).toBe("cursando");
+    const parado = situacaoAcademica(fluente, avancou, dia("2027-03-04"));
     expect(parado).toMatchObject({ situacao: "em_risco", motivoRisco: "sem_avanco", diasSemAvanco: 8 });
-    expect(situacaoAcademica(fluente, avancou, dia("2027-02-16"))?.situacao).toBe("nao_concluiu");
+    expect(situacaoAcademica(fluente, avancou, dia("2027-03-09"))?.situacao).toBe("nao_concluiu");
   });
 
   it("fora do ritmo que fecha a carga horária no prazo = em risco, mesmo avançando", () => {
     const extensao = { status: "pago", productId: EXTENSAO, paidAt: pagoNaBlackFriday };
     // 66 dias de 120 (esperado 55%), 30% feito, avançou há 4 dias
-    const r = situacaoAcademica(extensao, { progressoPct: 30, ultimoAvancoAt: dia("2027-03-28") }, dia("2027-04-01"))!;
+    const r = situacaoAcademica(extensao, { progressoPct: 30, ultimoAvancoAt: dia("2027-04-18") }, dia("2027-04-22"))!;
     expect(r).toMatchObject({ situacao: "em_risco", motivoRisco: "ritmo", progressoEsperado: 55 });
     expect(r.horas).toEqual({ total: 40, cumpridas: 12, faltam: 28, porSemanaPlanejado: 2.3, porSemanaNecessario: 3.7 });
     // no ritmo: 45% feito com 55% esperado → cursando
-    expect(situacaoAcademica(extensao, { progressoPct: 45, ultimoAvancoAt: dia("2027-03-28") }, dia("2027-04-01"))?.situacao).toBe(
+    expect(situacaoAcademica(extensao, { progressoPct: 45, ultimoAvancoAt: dia("2027-04-18") }, dia("2027-04-22"))?.situacao).toBe(
       "cursando"
     );
   });
 
   it("ritmo planejado de cada curso cabe na carga horária autorizada", () => {
     const ritmo = (productId: string) =>
-      situacaoAcademica({ status: "pago", productId, paidAt: pagoNaBlackFriday }, null, dia("2027-01-25"))!.horas.porSemanaPlanejado;
+      situacaoAcademica({ status: "pago", productId, paidAt: pagoNaBlackFriday }, null, dia("2027-02-15"))!.horas.porSemanaPlanejado;
     expect(ritmo(MBA)).toBe(7.3); // 380 h em 12 meses
     expect(ritmo(EXTENSAO)).toBe(2.3); // 40 h em 4 meses
     expect(ritmo(FLUENTE)).toBe(3.3); // 10 h em 3 semanas

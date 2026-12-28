@@ -17,7 +17,7 @@ type Calendario = {
   turmas: Turma[];
 };
 
-const TURMA_01: Turma = { codigo: "T01", inicio: "2027-01-25", inscricoesAte: "2027-01-22" };
+const TURMA_01: Turma = { codigo: "T01", inicio: "2027-02-15", inscricoesAte: "2027-02-12" };
 
 /**
  * Calendário de cada curso da Voomp. Quem paga até o fim das inscrições de uma
@@ -50,7 +50,7 @@ export const calendarioDoCurso = (productId: string) => CALENDARIO_CURSOS[String
 /** Pontos percentuais abaixo do ritmo esperado que já põem a pessoa "em risco". */
 export const ATRASO_RITMO_PP = 20;
 
-/** "2027-01-25" → meia-noite em Brasília. */
+/** "2027-02-15" → meia-noite em Brasília. */
 const diaBrasilia = (dia: string, fimDoDia = false) => new Date(`${dia}T${fimDoDia ? "23:59:59" : "00:00:00"}-03:00`);
 
 const DIA_MS = 24 * 60 * 60 * 1000;
@@ -355,7 +355,7 @@ export function lerPercentual(v: string | null | undefined): number | null {
   return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
-/** "25/01/2027", "25/01/2027 14:30", "2027-01-25", "2027-01-25T14:30:00Z" → Date (horário de Brasília). */
+/** "15/02/2027", "15/02/2027 14:30", "2027-02-15", "2027-01-25T14:30:00Z" → Date (horário de Brasília). */
 export function lerData(v: string | null | undefined): Date | null {
   const s = String(v ?? "").trim();
   if (!s) return null;

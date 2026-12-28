@@ -55,16 +55,16 @@ const acad = (extra: Record<string, unknown>) => ({
 });
 
 const pagoTurma01 = new Date("2026-11-20T13:05:00Z");
-// "Hoje" dos testes: 08/02/2027, duas semanas depois do início da Turma 01 (25/01/2027).
+// "Hoje" dos testes: 01/03/2027, duas semanas depois do início da Turma 01 (15/02/2027).
 // O curso livre (3 semanas) vence em 15/02; a extensão (4 meses) em 25/05.
-const HOJE = new Date("2027-02-08T15:00:00Z");
+const HOJE = new Date("2027-03-01T15:00:00Z");
 
 const inscricoes = [
-  { ...base, id: 1, matricula: "NK-DDV-2027-0001", status: "pago", productId: "17781", email: "maria@exemplo.com", name: "Maria Souza", phone: "31999990000", documentoMascarado: "•••.456.789-••", city: "Belo Horizonte", uf: "MG", method: "PIX", amountCents: 175000, coupon: "DADO750", utmSource: "instagram", paidAt: pagoTurma01, academico: acad({ inscricaoId: 1, ra: "RA2027001", progressoPct: 60, ultimoAvancoAt: new Date("2027-02-01T12:00:00Z") }) },
+  { ...base, id: 1, matricula: "NK-DDV-2027-0001", status: "pago", productId: "17781", email: "maria@exemplo.com", name: "Maria Souza", phone: "31999990000", documentoMascarado: "•••.456.789-••", city: "Belo Horizonte", uf: "MG", method: "PIX", amountCents: 175000, coupon: "DADO750", utmSource: "instagram", paidAt: pagoTurma01, academico: acad({ inscricaoId: 1, ra: "RA2027001", progressoPct: 60, ultimoAvancoAt: new Date("2027-02-22T12:00:00Z") }) },
   { ...base, id: 2, matricula: null, status: "abandonado", productId: "17781", email: "joao@exemplo.com", name: "João Lima", phone: "31988887777", documentoMascarado: null, city: null, uf: null, method: null, amountCents: null, coupon: null, utmSource: "linkedin", paidAt: null },
-  { ...base, id: 3, matricula: "NK-FIA-2027-0001", status: "pago", productId: "17873", email: "ana@exemplo.com", name: "Ana Reis", phone: null, documentoMascarado: null, city: "Contagem", uf: "MG", method: "CREDIT_CARD", amountCents: 24500, coupon: "FLUENTE105", utmSource: "instagram", paidAt: pagoTurma01, academico: acad({ id: 3, inscricaoId: 3, progressoPct: 15, ultimoAvancoAt: new Date("2027-01-28T12:00:00Z") }) },
+  { ...base, id: 3, matricula: "NK-FIA-2027-0001", status: "pago", productId: "17873", email: "ana@exemplo.com", name: "Ana Reis", phone: null, documentoMascarado: null, city: "Contagem", uf: "MG", method: "CREDIT_CARD", amountCents: 24500, coupon: "FLUENTE105", utmSource: "instagram", paidAt: pagoTurma01, academico: acad({ id: 3, inscricaoId: 3, progressoPct: 15, ultimoAvancoAt: new Date("2027-02-18T12:00:00Z") }) },
   { ...base, id: 4, matricula: null, status: "aguardando_pagamento", productId: "17873", email: "bia@exemplo.com", name: "Bia Rocha", phone: null, documentoMascarado: null, city: "Salvador", uf: "BA", method: "PIX", amountCents: 24500, coupon: null, utmSource: null, paidAt: null },
-  { ...base, id: 5, matricula: "NK-FIA-2027-0002", status: "pago", productId: "17873", email: "caio@exemplo.com", name: "Caio Prado", phone: null, documentoMascarado: null, city: "Uberlândia", uf: "MG", method: "PIX", amountCents: 24500, coupon: null, utmSource: "youtube", paidAt: pagoTurma01, academico: acad({ id: 5, inscricaoId: 5, progressoPct: 100, concluidoAt: new Date("2027-02-05T12:00:00Z") }) },
+  { ...base, id: 5, matricula: "NK-FIA-2027-0002", status: "pago", productId: "17873", email: "caio@exemplo.com", name: "Caio Prado", phone: null, documentoMascarado: null, city: "Uberlândia", uf: "MG", method: "PIX", amountCents: 24500, coupon: null, utmSource: "youtube", paidAt: pagoTurma01, academico: acad({ id: 5, inscricaoId: 5, progressoPct: 100, concluidoAt: new Date("2027-02-26T12:00:00Z") }) },
 ];
 
 const atualizarMock = vi.fn().mockResolvedValue({ ok: true });

@@ -91,9 +91,9 @@ describe("Ninguém nasce fluente: dados do lançamento", () => {
     expect(pendencias()).toEqual([]);
   });
 
-  it("fecha as inscrições depois de 22/01/2027", () => {
-    expect(inscricoesAbertas(brasilia("2027-01-22T23:59:00"))).toBe(true);
-    expect(inscricoesAbertas(brasilia("2027-01-23T00:00:00"))).toBe(false);
+  it("fecha as inscrições depois de 12/02/2027", () => {
+    expect(inscricoesAbertas(brasilia("2027-02-12T23:59:00"))).toBe(true);
+    expect(inscricoesAbertas(brasilia("2027-02-13T00:00:00"))).toBe(false);
   });
 
   it("placar 0–1 = nível 1, 2–3 = nível 2, 4–5 = nível 3", () => {

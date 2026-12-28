@@ -34,7 +34,7 @@ const DATAS_SIMULADAS: { rotulo: string; valor: string | undefined }[] = [
   { rotulo: "Hoje", valor: undefined },
   { rotulo: "10/12/2026 (condição vale)", valor: "2026-12-10T15:00:00.000Z" },
   { rotulo: "15/12/2026 (valor regular)", valor: "2026-12-15T15:00:00.000Z" },
-  { rotulo: "25/01/2027 (inscrições fechadas)", valor: "2027-01-25T15:00:00.000Z" },
+  { rotulo: "15/02/2027 (inscrições fechadas)", valor: "2027-02-15T15:00:00.000Z" },
 ];
 
 export default function GiselleWhatsapp() {

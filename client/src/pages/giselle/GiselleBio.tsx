@@ -19,7 +19,7 @@ import { inscricoesAbertas, niveis, precoAtual, turma, type NivelId } from "@/li
 type Canal = "instagram" | "youtube";
 
 // Turma 01 (NOKAHI EDU): os três cursos à venda, no topo da bio enquanto as
-// inscrições estão abertas (até 22/01/2027). Cada nível leva à página de
+// inscrições estão abertas (até 12/02/2027). Cada nível leva à página de
 // vendas com o canal na rota, que vira utm_source no checkout da Voomp.
 // O nível 1 vai para /nivel, que é a página de vendas do Fluente e mostra os
 // três níveis lado a lado. Preço: o que vale hoje (troca sozinho em 13/12).

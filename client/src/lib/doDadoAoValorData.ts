@@ -186,7 +186,7 @@ export const doDadoAoValor = {
     { q: "Quanto tempo leva?", a: "São 40 h ao todo, com aulas de 3 a 12 minutos que ficam disponíveis 24 horas por dia. Você define o seu ritmo, e o conteúdo cabe na rotina de quem trabalha." },
     { q: "Qual a diferença para o MBA?", a: "A extensão tem 40 h e dá o letramento para decidir sobre projetos de Dados e IA. O MBA Executivo é uma especialização lato sensu de 380 h em 12 meses, para quem vai liderar a estratégia de IA. Os dois pedem graduação concluída, em qualquer área. A extensão é a porta de entrada do MBA." },
     { q: "Como tiro dúvidas?", a: "No grupo da turma no WhatsApp, mediado pela Giselle, nos plantões de terça e quinta e pelo e-mail giselle@coutofalcao.com." },
-    { q: "Quando começa?", a: "A Turma 01 começa em 25/01/2027. As inscrições vão até 22/01/2027." },
+    { q: "Quando começa?", a: "A Turma 01 começa em 15/02/2027. As inscrições vão até 12/02/2027." },
     { q: "Como é o pagamento?", a: "Pelo checkout da Voomp Creators, à vista ou em até 12× no cartão." },
   ],
 

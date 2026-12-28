@@ -11,7 +11,7 @@ import { conferirResposta } from "./regras";
 
 const ANTES = Date.parse("2026-11-23T14:00:00-03:00");
 const DEPOIS = Date.parse("2026-12-15T10:00:00-03:00");
-const FECHOU = Date.parse("2027-01-26T10:00:00-03:00");
+const FECHOU = Date.parse("2027-02-16T10:00:00-03:00");
 
 type Cenario = {
   nome: string;

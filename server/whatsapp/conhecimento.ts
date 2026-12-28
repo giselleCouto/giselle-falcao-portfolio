@@ -51,7 +51,7 @@ export type CursoFato = {
   hoje: Valor;
   /** Cupom que vale na data consultada (null depois de 12/12/2026). */
   cupomHoje: string | null;
-  /** Link de inscrição que o agente pode mandar hoje (null depois de 22/01/2027). */
+  /** Link de inscrição que o agente pode mandar hoje (null depois de 12/02/2027). */
   linkInscricao: string | null;
   pagina: string;
   certificado: string;
@@ -306,7 +306,7 @@ export function lerBaseDeConhecimento(): string {
 
 /**
  * Prompt de sistema do agente para a data consultada. Muda só quando a fase
- * muda (12/12/2026 e 22/01/2027), o que mantém o cache de prompt do Claude.
+ * muda (12/12/2026 e 12/02/2027), o que mantém o cache de prompt do Claude.
  */
 export function montarPromptDoSistema(agora = Date.now(), base = lerBaseDeConhecimento()): string {
   const f = fatosDoDia(agora);

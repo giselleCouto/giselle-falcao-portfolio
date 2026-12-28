@@ -4,7 +4,7 @@ import { conferirResposta, detectarRepasse, mensagemDeRepasse, paraWhatsApp, val
 
 const ANTES = Date.parse("2026-11-23T14:00:00-03:00");
 const DEPOIS = Date.parse("2026-12-15T14:00:00-03:00");
-const FECHOU = Date.parse("2027-01-25T14:00:00-03:00");
+const FECHOU = Date.parse("2027-02-15T14:00:00-03:00");
 const confere = (texto: string, agora = ANTES) => conferirResposta(texto, fatosDoDia(agora), agora);
 
 describe("assuntos que vão sempre para a Giselle", () => {
@@ -77,7 +77,7 @@ describe("conferência das respostas antes do envio", () => {
     expect(confere(semCupom, ANTES).join(" ")).toMatch(/link/);
   });
 
-  it("depois de 22/01/2027 bloqueia qualquer link de checkout", () => {
+  it("depois de 12/02/2027 bloqueia qualquer link de checkout", () => {
     expect(confere(fatosDoDia(DEPOIS).cursos.mba.linkInscricao!, FECHOU).join(" ")).toMatch(/link/);
     expect(confere("A página do curso é https://www.coutofalcao.com/mba/whatsapp", FECHOU)).toEqual([]);
   });
@@ -88,7 +88,7 @@ describe("conferência das respostas antes do envio", () => {
     expect(confere("Use o cupom TURMA2026 no checkout.").join(" ")).toMatch(/TURMA2026/);
     expect(confere("A turma 02 começa em 20/02/2027.").join(" ")).toMatch(/20\/02\/2027/);
     expect(confere("Manda para contato@nokahi.com").join(" ")).toMatch(/e-mail/);
-    expect(confere("As aulas começam em 25/01/2027, e a condição vai até 12/12.")).toEqual([]);
+    expect(confere("As aulas começam em 15/02/2027, e a condição vai até 12/12.")).toEqual([]);
   });
 
   it("lê valores escritos de vários jeitos", () => {

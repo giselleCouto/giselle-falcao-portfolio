@@ -5,7 +5,7 @@ import { conferirResposta } from "./regras";
 
 const ANTES = Date.parse("2026-11-23T14:00:00-03:00");
 const DEPOIS = Date.parse("2026-12-15T14:00:00-03:00");
-const FECHOU = Date.parse("2027-01-25T14:00:00-03:00");
+const FECHOU = Date.parse("2027-02-15T14:00:00-03:00");
 
 const cliente = (texto: string): MsgRoteador => ({ autor: "cliente", texto });
 const rota = (texto: string, anteriores: MsgRoteador[] = [], agora = ANTES) => {
@@ -100,7 +100,7 @@ describe("cartões prontos com os dados do site", () => {
     expect(cartaoDoCurso("extensao", DEPOIS)).toContain("R$ 2.500");
   });
 
-  it("depois de 22/01/2027: sem link de checkout", () => {
+  it("depois de 12/02/2027: sem link de checkout", () => {
     const c = cartaoDoCurso("fluente", FECHOU);
     expect(c).not.toContain("pay.voompcreators.com.br");
     expect(c).toContain("encerraram");

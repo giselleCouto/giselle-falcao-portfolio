@@ -198,7 +198,7 @@ export const mba = {
     { q: "Quanto tempo preciso por semana?", a: "Uma nova disciplina abre a cada mês. Para acompanhar esse ritmo, conte com cerca de 10 horas por semana. As aulas são gravadas, então você escolhe os dias e os horários." },
     { q: "Tem aula ao vivo?", a: "Sim, uma por mês, de tema transversal, pelo Google Meet. Ela fica gravada no ambiente do curso para quem não puder assistir na hora." },
     { q: "Como tiro dúvidas durante o curso?", a: "Pela tutoria no WhatsApp, com plantões às terças e quintas-feiras, e pelo e-mail de apoio." },
-    { q: "Quando começa?", a: "A Turma 01 começa em 25/01/2027. As inscrições vão até 22/01/2027." },
+    { q: "Quando começa?", a: "A Turma 01 começa em 15/02/2027. As inscrições vão até 12/02/2027." },
     { q: "Como é o pagamento?", a: "Pelo checkout da Voomp Creators, à vista ou em até 12× no cartão." },
   ],
 
